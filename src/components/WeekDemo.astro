@@ -1,0 +1,142 @@
+---
+import Dish from "./Dish.astro";
+import {
+  days,
+  dinners,
+  forDinners,
+  groceryList,
+  menuWithWednesday,
+  wednesdayChoices,
+  type WednesdayChoice,
+} from "../data/week";
+
+const views = wednesdayChoices.map((choice) => ({
+  choice,
+  menu: menuWithWednesday(choice),
+  list: groceryList(menuWithWednesday(choice)),
+}));
+
+const choiceLabel = (choice: WednesdayChoice) => {
+  const dinner = dinners[choice];
+  return dinner ? `${dinner.name}, ${dinner.minutes} min` : choice;
+};
+---
+
+<div class="demo" data-demo>
+  <div class="demo-head">
+    <div>
+      <p class="demo-kicker">This week</p>
+      <p class="demo-people">4 people</p>
+    </div>
+    <button class="button" type="button" data-plan>Plan my week</button>
+  </div>
+
+  <div class="demo-spread">
+    <ol class="week">
+      {
+        days.map((day, index) => {
+          const dinnerId = views[0]?.menu[index];
+          const dinner = dinnerId ? dinners[dinnerId] : undefined;
+          return (
+            <li class="day" data-day={day.id} style={`--i:${index}`}>
+              <div class="day-empty is-empty">
+                <span class="day-short">{day.short}</span>
+                <span class="empty-label">Empty</span>
+              </div>
+              {day.id === "wed" ? (
+                views.map((view) => {
+                  const planned = dinners[view.choice];
+                  if (!planned) return null;
+                  return (
+                    <div class:list={["day-card", "is-result", view.choice !== "pasta" && "is-off"]} data-view={view.choice}>
+                      <span class="day-short">{day.short}</span>
+                      <span class="day-plate"><Dish id={planned.id} /></span>
+                      <span class="day-copy">
+                        <span class="day-name">{planned.name}</span>
+                        <span class="day-time">{planned.minutes} min</span>
+                      </span>
+                      <span class="used-flag">Used here</span>
+                    </div>
+                  );
+                })
+              ) : (
+                dinner && (
+                  <div class="day-card is-result">
+                    <span class="day-short">{day.short}</span>
+                    <span class="day-plate"><Dish id={dinner.id} /></span>
+                    <span class="day-copy">
+                      <span class="day-name">{dinner.name}</span>
+                      <span class="day-time">{dinner.minutes} min</span>
+                    </span>
+                    <span class="used-flag">Used here</span>
+                  </div>
+                )
+              )}
+            </li>
+          );
+        })
+      }
+    </ol>
+
+    <div class="list-panel">
+      <p class="list-empty is-empty">The grocery list appears here, built from the dinners.</p>
+      {
+        views.map((view) => (
+          <div class:list={["grocery-result", "is-result", view.choice !== "pasta" && "is-off"]} data-view={view.choice}>
+            <p class="list-count">{view.list.items.length} items</p>
+            <div class="grocery-scroll">
+              {view.list.sections.map((section) => (
+                <section>
+                  <h3 class="dept-label">{section.department}</h3>
+                  <ul>
+                    {section.items.map((item) => (
+                      <li>
+                        <button
+                          class="g-item"
+                          type="button"
+                          data-key={item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
+                          data-name={item.name}
+                          data-days={item.dayIds.join(" ")}
+                          data-dinners={item.dinners.join(", ")}
+                          aria-pressed="false"
+                        >
+                          <span class="g-item-copy">
+                            <span class="g-item-name">{item.name}</span>
+                            <span class="g-item-for">{forDinners(item.dinners)}</span>
+                          </span>
+                          <span class="g-item-amt">{item.amount}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="swap is-result">
+    <p id="swap-label">Swap Wednesday</p>
+    <div class="swap-options" role="group" aria-labelledby="swap-label">
+      {
+        wednesdayChoices.map((choice) => (
+          <button type="button" data-swap={choice} aria-pressed={choice === "pasta" ? "true" : "false"}>
+            {choiceLabel(choice)}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <p class="demo-hint hint-empty is-empty">Press Plan my week. The empty days fill, then the list is built from them.</p>
+  <p class="demo-hint hint-done is-result">A sample week for 4 people. Select an item to see which dinners use it, or swap Wednesday.</p>
+  <p class="visually-hidden" data-live aria-live="polite"></p>
+</div>
+
+<script>
+  import { startDemo } from "../scripts/demo";
+  startDemo();
+</script>

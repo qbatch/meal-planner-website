@@ -1,0 +1,49 @@
+---
+import { faqGroups } from "../data/faq";
+import Base from "../layouts/Base.astro";
+
+const description =
+  "Answers about MealPlanner: accounts, planning dinners, the grocery list, cooking, offline use, and where data is stored.";
+---
+
+<Base title="FAQ · MealPlanner" description={description}>
+  <div class="wrap page">
+    <header class="page-head">
+      <h1>FAQ</h1>
+      <p class="lede">Planning, the grocery list, cooking, and what stays on your device.</p>
+    </header>
+    <div class="docs">
+      <nav class="docs-toc" aria-label="Topics">
+        <ul>
+          {faqGroups.map((group) => (
+            <li><a href={`#${group.id}`}>{group.title}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="docs-main">
+        {
+          faqGroups.map((group) => (
+            <section class="faq-group" id={group.id} aria-labelledby={`${group.id}-title`}>
+              <h2 id={`${group.id}-title`}>{group.title}</h2>
+              {group.items.map((item) => (
+                <details id={item.id}>
+                  <summary>{item.question}</summary>
+                  <div class="answer">
+                    {item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                    <p><a class="permalink" href={`#${item.id}`}>Link to this question</a></p>
+                  </div>
+                </details>
+              ))}
+            </section>
+          ))
+        }
+        <p style="margin-top: 2rem">Still stuck? <a href="/support">Contact support</a>.</p>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { startFaq } from "../scripts/faq";
+  startFaq();
+</script>

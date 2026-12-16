@@ -1,0 +1,14 @@
+---
+interface Props {
+  kind?: "phone" | "ipad";
+}
+
+const { kind = "phone" } = Astro.props;
+---
+
+<div class:list={["device", `device-${kind}`]} aria-hidden="true">
+  {kind === "phone" && <span class="island"></span>}
+  <div class="device-screen">
+    <slot />
+  </div>
+</div>

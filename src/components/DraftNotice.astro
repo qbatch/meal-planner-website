@@ -1,0 +1,18 @@
+---
+interface Props {
+  gaps: string[];
+}
+
+const { gaps } = Astro.props;
+const list = new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(gaps);
+---
+
+{
+  gaps.length > 0 && (
+    <aside class="draft" role="note">
+      <p>
+        <strong>Draft.</strong> This page is not ready to publish. It still needs {list}. A qualified person should review it before it is used.
+      </p>
+    </aside>
+  )
+}

@@ -1,0 +1,40 @@
+---
+import { appStoreUrl } from "../config/site";
+import { existsSync } from "node:fs";
+
+interface Props {
+  showStatus?: boolean;
+}
+
+const { showStatus = false } = Astro.props;
+const href = appStoreUrl();
+const badgePath = new URL("../../public/app-store-badge.svg", import.meta.url);
+const hasOfficialBadge = existsSync(badgePath);
+---
+
+<div class="cta">
+  {
+    href ? (
+      <a class="button" href={href}>
+        View on the App Store
+      </a>
+    ) : (
+      <a class="button" href="/#how-it-works">
+        See how it works
+      </a>
+    )
+  }
+  {
+    showStatus && !href && (
+      <p class="status">Coming soon to the App Store</p>
+    )
+  }
+  {
+    href && hasOfficialBadge && (
+      <a class="store-badge" href={href}>
+        <img src="/app-store-badge.svg" alt="Download on the App Store" width="135" height="40" />
+      </a>
+    )
+  }
+  <!-- APP_STORE_BADGE: when the App Store ID is set, drop Apple's official badge at public/app-store-badge.svg. Do not redraw it. -->
+</div>

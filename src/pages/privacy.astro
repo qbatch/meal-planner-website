@@ -1,0 +1,123 @@
+---
+import DraftNotice from "../components/DraftNotice.astro";
+import { privacyDraftGaps, privacyIsDraft, siteConfig, supportEmail } from "../config/site";
+import Base from "../layouts/Base.astro";
+
+const draft = privacyIsDraft();
+const gaps = privacyDraftGaps();
+const email = supportEmail();
+const company = siteConfig.legalCompanyName.trim();
+const effective = siteConfig.legalEffectiveDate.trim();
+const retention = siteConfig.supportDataRetention.trim();
+const description =
+  "How MealPlanner stores plans on your device, what a support request can send, and what this website does not collect.";
+
+const sections = [
+  { id: "device", title: "On your device" },
+  { id: "tracking", title: "Accounts, ads and tracking" },
+  { id: "support", title: "Support requests" },
+  { id: "photos", title: "Recipe photos" },
+  { id: "reset", title: "Resetting data" },
+  ...(retention ? [{ id: "retention", title: "How long support requests are kept" }] : []),
+  { id: "website", title: "This website" },
+  { id: "contact", title: "Contact" },
+];
+---
+
+<Base title="Privacy policy · MealPlanner" description={description} noindex={draft}>
+  <div class="wrap page">
+    <header class="page-head">
+      <h1>Privacy policy</h1>
+      <p class="lede">What stays on your device, what a support request can include, and what this website does.</p>
+      {company && <p class="lede" style="margin-top: 0.75rem">Published by {company}.</p>}
+      {effective && <p class="offline-note">Effective {effective}.</p>}
+    </header>
+    <DraftNotice gaps={gaps} />
+
+    <div class="summary-box">
+      <p>Your household, exclusions, plans, favourites and grocery lists stay on the device. They are not sent to us.</p>
+      <p>There are no accounts, ads, analytics or tracking.</p>
+      <p>Information reaches a support server only when you use in-app support, and only the items listed below.</p>
+      <p>This website sets no cookies and uses no analytics.</p>
+    </div>
+
+    <div class="docs">
+      <nav class="docs-toc" aria-label="On this page">
+        <ul>
+          {sections.map((section) => (
+            <li><a href={`#${section.id}`}>{section.title}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="docs-main">
+        <section id="device">
+          <h2>On your device</h2>
+          <p>
+            Household, exclusions, plans, favourites and grocery lists are stored on the device and are not sent to us. They may be included in your own device backup.
+          </p>
+        </section>
+
+        <section id="tracking">
+          <h2>Accounts, ads and tracking</h2>
+          <p>MealPlanner has no accounts, no ads, no analytics and no tracking.</p>
+        </section>
+
+        <section id="support">
+          <h2>Support requests</h2>
+          <p>Data reaches the support server only through in-app support. It is used only to provide support. Requests are linked to a random installation ID.</p>
+          <p>A request can include:</p>
+          <ul>
+            <li>The topic, subject, message and replies.</li>
+            <li>A screenshot, only if you add one, without its location or camera details.</li>
+            <li>App version, iOS version, whether the device is an iPhone or an iPad, and language. These are sent with every request.</li>
+            <li>When the app was opened and left, and which main screens were opened, only if you review and include diagnostics.</li>
+            <li>A random installation ID, created the first time you open “Report a problem” or “My tickets”.</li>
+            <li>A push token, only while you allow reply notifications.</li>
+          </ul>
+        </section>
+
+        <section id="photos">
+          <h2>Recipe photos</h2>
+          <p>
+            Recipe photos load from a third-party host. Like any web request, this reveals the device’s IP address to that host. No cookies or identifiers are sent.
+          </p>
+        </section>
+
+        <section id="reset">
+          <h2>Resetting data</h2>
+          <p>
+            Reset all data deletes everything stored on the device, including saved photos and unsent reports. Requests already sent stay on the support server.
+          </p>
+          <p>Reset support identity unlinks the device from past requests. The requests stay on the server.</p>
+        </section>
+
+        {
+          retention && (
+            <section id="retention">
+              <h2>How long support requests are kept</h2>
+              <p>{retention}</p>
+            </section>
+          )
+        }
+
+        <section id="website">
+          <h2>This website</h2>
+          <p>This website sets no cookies and uses no analytics.</p>
+        </section>
+
+        <section id="contact">
+          <h2>Contact</h2>
+          {
+            email ? (
+              <p>
+                <a href={`mailto:${email}`}>{email}</a>
+              </p>
+            ) : (
+              <p>Contact details will be available at launch.</p>
+            )
+          }
+        </section>
+      </div>
+    </div>
+  </div>
+</Base>

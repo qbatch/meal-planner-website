@@ -1,0 +1,96 @@
+---
+import { supportEmail } from "../config/site";
+import Base from "../layouts/Base.astro";
+
+const email = supportEmail();
+const description =
+  "Help with MealPlanner: dinners that do not match your rules, empty days, recipe photos, the grocery list, and resetting the app.";
+
+const fixes = [
+  {
+    id: "no-match",
+    title: "No dinners match my rules",
+    paragraphs: [
+      "Plan my week only uses recipes that fit your household size, cooking-time limit and exclusions. A short time limit, or a broad exclusion, leaves fewer recipes.",
+      "Remove an exclusion or choose a longer time, then plan again. You can also swap a day for any recipe you pick yourself.",
+      "Exclusions match ingredient names and can miss some. If you have an allergy, always read the full recipe and product labels.",
+    ],
+  },
+  {
+    id: "empty-days",
+    title: "Days are still empty",
+    paragraphs: [
+      "Plan my week fills empty days from today on. It does not replace a dinner that is already there, and it does not fill days before today.",
+      "When too few recipes fit, the app says why the remaining days are still empty.",
+    ],
+  },
+  {
+    id: "photos",
+    title: "Photos don’t load",
+    paragraphs: [
+      "Recipe photos need a connection. Planning, the recipes, the grocery list and cooking work offline.",
+      "Photos load from a photo host when you are back online. That request shows the host your IP address. No cookies or identifiers are sent.",
+    ],
+  },
+  {
+    id: "came-back",
+    title: "An item came back on my list",
+    paragraphs: [
+      "Checking an item counts as bought. If the plan changes after you shop, the list only asks for the extra.",
+      "An item is asked for again when a dinner needs more than you already checked, or when that item was not checked. Cooking another dinner that uses an ingredient you already checked does not bring that item back.",
+    ],
+  },
+  {
+    id: "reset",
+    title: "How to reset everything",
+    paragraphs: [
+      "In Settings, Reset all data deletes the household, exclusions, plans, favourites, grocery list, saved photos and unsent reports from the device. The recipes that come with the app stay. Requests already sent stay on the support server.",
+      "Reset support identity unlinks this device from past requests, so the app no longer opens them. The requests stay on the server. Unsent reports on the device are deleted too. This needs a connection. Without one, nothing changes.",
+    ],
+  },
+];
+---
+
+<Base title="Support · MealPlanner" description={description}>
+  <div class="wrap page">
+    <header class="page-head">
+      <h1>Support</h1>
+      <p class="lede">Help with planning, photos, the grocery list, and resetting MealPlanner.</p>
+    </header>
+
+    <div class="contact">
+      <h2>Contact</h2>
+      {
+        email ? (
+          <p style="margin-top: 0.75rem">
+            <a href={`mailto:${email}`}>{email}</a>
+          </p>
+        ) : (
+          <p style="margin-top: 0.75rem">Contact details will be available at launch.</p>
+        )
+      }
+      <p>If you write, include your device, iOS version and app version.</p>
+      <p>Common fixes are below. The <a href="/faq">FAQ</a> has the longer answers.</p>
+    </div>
+
+    <div class="docs" style="margin-top: 1.5rem">
+      <nav class="docs-toc" aria-label="Common problems">
+        <ul>
+          {fixes.map((fix) => (
+            <li><a href={`#${fix.id}`}>{fix.title}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div>
+        {
+          fixes.map((fix) => (
+            <section class="fix" id={fix.id}>
+              <h2>{fix.title}</h2>
+              {fix.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Base>

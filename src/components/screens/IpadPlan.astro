@@ -1,0 +1,39 @@
+---
+import Dish from "../Dish.astro";
+import Icon from "../Icon.astro";
+
+const columns = [
+  { day: "Monday", date: "16 Dec", today: true, dish: "chicken", name: "Lemon herb chicken with potatoes", time: "45 min" },
+  { day: "Tuesday", date: "17 Dec", today: false, dish: "tacos", name: "Black bean tacos", time: "25 min" },
+  { day: "Wednesday", date: "18 Dec", today: false, dish: "pasta", name: "Tomato basil pasta", time: "30 min" },
+];
+---
+
+<div class="ipad">
+  <div class="ipad-side">
+    <p class="ipad-brand">MealPlanner</p>
+    <span class="side-row is-current"><Icon name="calendar" size={16} /> Plan</span>
+    <span class="side-row"><Icon name="book-open" size={16} /> Recipes</span>
+    <span class="side-row"><Icon name="shopping-cart" size={16} /> Groceries</span>
+    <span class="side-row"><Icon name="settings" size={16} /> Settings</span>
+  </div>
+  <div class="ipad-main">
+    <p class="app-title">This week</p>
+    <div class="ipad-cols">
+      {
+        columns.map((column) => (
+          <div class="ipad-col">
+            <p class="day-label">
+              <span>{column.day}</span>
+              {column.today && <span class="today-pill">Today</span>}
+            </p>
+            <p class="day-date">{column.date}</p>
+            <div class="meal-photo"><Dish id={column.dish} /></div>
+            <p class="meal-name">{column.name}</p>
+            <p class="meal-meta">{column.time}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+---
+import { readFileSync } from "node:fs";
+
+const names = [
+  "arrow-left",
+  "arrow-right",
+  "book-open",
+  "calendar",
+  "check",
+  "ellipsis",
+  "lock",
+  "lock-open",
+  "settings",
+  "shopping-cart",
+  "x",
+] as const;
+
+interface Props {
+  name: (typeof names)[number];
+  size?: number;
+}
+
+const { name, size = 24 } = Astro.props;
+const file = new URL(`../../node_modules/lucide-static/icons/${name}.svg`, import.meta.url);
+const raw = readFileSync(file, "utf8")
+  .replace(/<!--[\s\S]*?-->\s*/, "")
+  .replace(/\s(?:width|height|class)="[^"]*"/g, "")
+  .replace(
+    "<svg",
+    `<svg width="${size}" height="${size}" aria-hidden="true" focusable="false"`,
+  );
+---
+
+<Fragment set:html={raw} />

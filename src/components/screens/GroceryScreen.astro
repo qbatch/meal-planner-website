@@ -1,0 +1,46 @@
+---
+import Icon from "../Icon.astro";
+---
+
+<div class="app">
+  <div class="app-bar">
+    <p class="app-title">Groceries</p>
+  </div>
+  <div class="app-body">
+    <div class="g-summary">
+      <p class="g-summary-title">This week</p>
+      <p class="g-summary-meta">Dec 14–20 · 7 dinners</p>
+      <div class="g-progress" aria-hidden="true"><span style="width: 18%"></span></div>
+      <p class="g-progress-label">5 of 28 in cart</p>
+    </div>
+    <p class="dept">Produce</p>
+    <div class="g-row is-checked">
+      <span class="tick is-on"><Icon name="check" size={14} /></span>
+      <span class="g-copy"><span class="g-name">Lemons</span><span class="g-for">For Monday, Friday</span></span>
+      <span class="g-amt">3</span>
+    </div>
+    <div class="g-row">
+      <span class="tick"></span>
+      <span class="g-copy"><span class="g-name">Potatoes</span><span class="g-for">For Monday</span></span>
+      <span class="g-amt">1.5 lb</span>
+    </div>
+    <p class="dept">Meat & Seafood</p>
+    <div class="g-row">
+      <span class="tick"></span>
+      <span class="g-copy"><span class="g-name">Chicken thighs</span><span class="g-for">For Monday, Sunday</span></span>
+      <span class="g-amt">3 lb</span>
+    </div>
+    <p class="dept">Pantry</p>
+    <div class="g-row">
+      <span class="tick"></span>
+      <span class="g-copy"><span class="g-name">Long-grain rice</span><span class="g-for">For Thursday, Saturday, Sunday</span></span>
+      <span class="g-amt">4 cups</span>
+    </div>
+  </div>
+  <div class="tabbar">
+    <span class="tab"><Icon name="calendar" size={18} /><span>Plan</span></span>
+    <span class="tab"><Icon name="book-open" size={18} /><span>Recipes</span></span>
+    <span class="tab is-current"><Icon name="shopping-cart" size={18} /><span>Groceries</span></span>
+    <span class="tab"><Icon name="settings" size={18} /><span>Settings</span></span>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+---
+import StoreCta from "./StoreCta.astro";
+import Wordmark from "./Wordmark.astro";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const links = [
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/support", label: "Support" },
+];
+
+function current(href: string): "page" | undefined {
+  return href === path ? "page" : undefined;
+}
+---
+
+<header class="site-header">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="header-bar">
+    <a class="brand" href="/" aria-label="MealPlanner, home">
+      <Wordmark />
+    </a>
+    <nav class="nav-desktop" aria-label="Primary">
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={current(link.href)}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <StoreCta />
+    </nav>
+    <details class="nav-mobile">
+      <summary>
+        <span class="menu-closed">Menu</span>
+        <span class="menu-open">Close</span>
+      </summary>
+      <div class="menu-panel">
+        <nav aria-label="Primary">
+          <ul>
+            {
+              links.map((link) => (
+                <li>
+                  <a href={link.href} aria-current={current(link.href)}>
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <StoreCta />
+      </div>
+    </details>
+  </div>
+</header>

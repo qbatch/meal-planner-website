@@ -1,0 +1,194 @@
+---
+import Device from "../components/Device.astro";
+import Dish from "../components/Dish.astro";
+import StoreCta from "../components/StoreCta.astro";
+import CookScreen from "../components/screens/CookScreen.astro";
+import GroceryScreen from "../components/screens/GroceryScreen.astro";
+import IpadPlan from "../components/screens/IpadPlan.astro";
+import PlanScreen from "../components/screens/PlanScreen.astro";
+import WeekDemo from "../components/WeekDemo.astro";
+import { allergyNotice, faqItem, homeQuestionIds } from "../data/faq";
+import { appStoreUrl, siteConfig, siteOrigin } from "../config/site";
+import Base from "../layouts/Base.astro";
+
+const description =
+  "MealPlanner plans a week of dinners for your household and turns them into one grocery list. Cook from large steps on iPhone and iPad.";
+const store = appStoreUrl();
+const origin = siteOrigin();
+const jsonLd: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: siteConfig.name,
+  operatingSystem: "iOS 18, iPadOS 18",
+  applicationCategory: "LifestyleApplication",
+  description: "Plans a week of dinners and turns them into one grocery list.",
+  inLanguage: "en",
+};
+if (store) jsonLd.installUrl = store;
+if (origin) jsonLd.url = origin;
+
+const quickPicks = [
+  "Dairy",
+  "Eggs",
+  "Wheat and gluten",
+  "Peanuts",
+  "Tree nuts",
+  "Soy",
+  "Sesame",
+  "Fish",
+  "Shellfish",
+  "Pork",
+  "Mushrooms",
+];
+---
+
+<Base title="Dinner, sorted · MealPlanner" description={description} demo jsonLd={jsonLd}>
+  <div class="wrap hero">
+    <div class="hero-top">
+      <h1>Dinner,<br />sorted.</h1>
+      <div>
+        <p class="lede">One tap plans the week. The week becomes one grocery list.</p>
+        <div class="cta" style="margin-top: 1.1rem">
+          <StoreCta showStatus />
+        </div>
+        <p class="offline-note">Works offline. No account needed.</p>
+      </div>
+    </div>
+    <WeekDemo />
+  </div>
+
+  <section class="section wrap" id="how-it-works">
+    <h2>Plan, shop, cook.</h2>
+    <div class="step" style="margin-top: 2rem">
+      <div class="step-copy">
+        <h3>Plan the empty days</h3>
+        <p class="section-intro">
+          Plan my week fills the empty days from today on. Dinners fit the household’s size, cooking-time limit and exclusions. It favours recipes that share ingredients, and it does not repeat one within the week.
+        </p>
+      </div>
+      <div class="step-visual">
+        <Device><PlanScreen /></Device>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap step step-shop">
+      <div class="step-visual">
+        <Device><GroceryScreen /></Device>
+      </div>
+      <div class="step-copy">
+        <h3>One list for the shop</h3>
+        <p>
+          One list covers this week, next week, or dates you choose, up to 28 days. Items are grouped by department, scaled to the servings, and combined where the units allow. Each one shows which dinners need it.
+        </p>
+        <p>If the plan changes after shopping, only the extra is asked for. You can add your own items, and share the list as text.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-warm">
+    <div class="wrap step step-cook">
+      <div class="step-copy">
+        <h3>Cook from one step</h3>
+        <p>
+          Cooking mode shows one large step at a time. The screen stays on, and the ingredients are one tap away. Finishing a planned dinner marks it cooked.
+        </p>
+      </div>
+      <div class="step-visual">
+        <Device><CookScreen /></Device>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="fit">
+      <p class="fit-num">1–20<span>people</span></p>
+      <div>
+        <h2>Fits your household.</h2>
+        <p class="section-intro">
+          Set how many people you cook for. Optionally limit dinners to 30, 45 or 60 minutes. Or leave the time open.
+        </p>
+        <ul class="chips">
+          {quickPicks.map((pick) => <li class="chip">{pick}</li>)}
+        </ul>
+        <p class="notice">
+          Exclude any ingredient you type, or start from a quick pick. {allergyNotice}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="change">
+      <div class="change-plate"><Dish id="stirfry" /></div>
+      <div>
+        <h2>Change your mind.</h2>
+        <p class="verbs" aria-label="Swap, lock, move or skip"><span>Swap</span><span>Lock</span><span>Move</span><span>Skip</span></p>
+        <p class="section-intro">
+          Swap a dinner for a suggestion, a quicker option, or any recipe. Move it, lock it, skip it, or remove it, and change its servings. The grocery list keeps up.
+        </p>
+        <p>
+          Regenerate keeps dinners that are locked, skipped or cooked. Undo covers planning, removing a dinner, and marking one cooked.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>On the device, and fine offline.</h2>
+    <div class="two" style="margin-top: 1.4rem">
+      <div class="quiet-panel">
+        <h3>Stays on this device</h3>
+        <p>Your household, exclusions, plans, favourites and grocery lists are stored on the device and are not sent to us. They may be in your own device backup.</p>
+        <p>There are no accounts, ads, analytics or tracking.</p>
+      </div>
+      <div class="quiet-panel">
+        <h3>Works without a connection</h3>
+        <p>Planning, recipes, the grocery list and cooking work offline.</p>
+        <p>Recipe photos need a connection. They load from a photo host, which sees the device’s IP address, the way any web request does. No cookies or identifiers are sent.</p>
+      </div>
+    </div>
+    <p class="section-intro" style="margin-top: 1rem">
+      A support request is the exception. <a href="/privacy">Read the privacy policy</a>
+    </p>
+  </section>
+
+  <section class="section wrap">
+    <h2>iPhone and iPad.</h2>
+    <p class="section-intro">
+      Tabs on iPhone: Plan, Recipes, Groceries and Settings. On iPad, a sidebar and the week in columns. Light mode and dark mode. English.
+    </p>
+    <p class="section-intro">iOS 18 or iPadOS 18 or later.</p>
+    <div class="devices">
+      <Device><PlanScreen /></Device>
+      <Device kind="ipad"><IpadPlan /></Device>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>Questions.</h2>
+    <div class="q-list">
+      {
+        homeQuestionIds.map((id) => {
+          const item = faqItem(id);
+          return (
+            <a href={`/faq#${item.id}`}>
+              <h3>{item.question}</h3>
+              <p>{item.summary}</p>
+            </a>
+          );
+        })
+      }
+    </div>
+    <a class="more" href="/faq">Read the FAQ</a>
+  </section>
+
+  <section class="section wrap">
+    <div class="close">
+      <h2>This week can be one decision.</h2>
+      <p>Plan the empty days. Shop from one list. Cook one step at a time.</p>
+      <StoreCta showStatus />
+    </div>
+  </section>
+</Base>

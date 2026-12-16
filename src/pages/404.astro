@@ -1,0 +1,16 @@
+---
+import Dish from "../components/Dish.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found · MealPlanner" description="This page isn’t on the MealPlanner site." noindex>
+  <div class="wrap not-found">
+    <Dish id="soup" />
+    <h1>This page isn’t here.</h1>
+    <p>The address may be mistyped, or the link may be out of date.</p>
+    <div class="not-found-links">
+      <a href="/">Home</a>
+      <a href="/support">Support</a>
+    </div>
+  </div>
+</Base>

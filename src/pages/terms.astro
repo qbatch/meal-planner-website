@@ -1,0 +1,74 @@
+---
+import DraftNotice from "../components/DraftNotice.astro";
+import { allergyNotice } from "../data/faq";
+import { siteConfig, supportEmail, termsAreDraft, termsDraftGaps } from "../config/site";
+import Base from "../layouts/Base.astro";
+
+const draft = termsAreDraft();
+const email = supportEmail();
+const company = siteConfig.legalCompanyName.trim();
+const effective = siteConfig.legalEffectiveDate.trim();
+const description =
+  "Short terms for using MealPlanner, including recipes as general information, allergies, and checking food safety yourself.";
+
+const sections = [
+  { id: "using", title: "Using the app" },
+  { id: "recipes", title: "Recipes" },
+  { id: "safety", title: "Allergies and food safety" },
+  { id: "contact", title: "Contact" },
+];
+---
+
+<Base title="Terms of use · MealPlanner" description={description} noindex={draft}>
+  <div class="wrap page">
+    <header class="page-head">
+      <h1>Terms of use</h1>
+      <p class="lede">The short terms for using MealPlanner.</p>
+      {company && <p class="lede" style="margin-top: 0.75rem">Published by {company}.</p>}
+      {effective && <p class="offline-note">Effective {effective}.</p>}
+    </header>
+    <DraftNotice gaps={termsDraftGaps()} />
+
+    <div class="docs">
+      <nav class="docs-toc" aria-label="On this page">
+        <ul>
+          {sections.map((section) => (
+            <li><a href={`#${section.id}`}>{section.title}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="docs-main">
+        <section id="using">
+          <h2>Using the app</h2>
+          <p>
+            MealPlanner plans a week of dinners, turns that week into one grocery list, and shows each recipe one step at a time while you cook. It runs on iPhone and iPad.
+          </p>
+        </section>
+
+        <section id="recipes">
+          <h2>Recipes</h2>
+          <p>Recipes are general information about preparing food. They are not personal advice.</p>
+        </section>
+
+        <section id="safety">
+          <h2>Allergies and food safety</h2>
+          <p>{allergyNotice}</p>
+          <p>You check food safety yourself. Read the recipe and the labels, and decide whether a dish is right for the people you are cooking for.</p>
+        </section>
+
+        <section id="contact">
+          <h2>Contact</h2>
+          {
+            email ? (
+              <p>
+                <a href={`mailto:${email}`}>{email}</a>
+              </p>
+            ) : (
+              <p>Contact details will be available at launch.</p>
+            )
+          }
+        </section>
+      </div>
+    </div>
+  </div>
+</Base>

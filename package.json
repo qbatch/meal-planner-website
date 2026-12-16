@@ -1,0 +1,27 @@
+{
+  "name": "meal-planner-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:launch": "tsx scripts/check-launch.ts",
+    "og": "tsx scripts/render-og.ts"
+  },
+  "dependencies": {
+    "astro": "^5.16.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@fontsource-variable/fraunces": "^5.2.8",
+    "@fontsource-variable/source-sans-3": "^5.2.8",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^26.6.12",
+    "lucide-static": "^0.562.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
