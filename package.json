@@ -12,10 +12,10 @@
     "og": "tsx scripts/render-og.ts"
   },
   "dependencies": {
-    "astro": "^5.16.0"
+    "astro": "^7.5.2"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.6",
+    "@astrojs/check": "^0.9.12",
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource/young-serif": "^5.3.1",
     "@resvg/resvg-js": "^2.6.2",

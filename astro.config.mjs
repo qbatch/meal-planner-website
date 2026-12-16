@@ -9,6 +9,8 @@ export default defineConfig({
   base: published ? `${new URL(published).pathname}/`.replace("//", "/") : "/",
   output: "static",
   trailingSlash: "ignore",
+  // Keep the spaces between inline elements on separate lines. The default, "jsx", removes them.
+  compressHTML: true,
   build: {
     format: "directory",
   },

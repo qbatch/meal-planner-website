@@ -36,7 +36,8 @@ interface Props {
 }
 
 const { name, size = 24 } = Astro.props;
-const file = new URL(`../../node_modules/lucide-static/icons/${name}.svg`, import.meta.url);
+// Relative to the project root: pages are rendered from a bundle, so import.meta.url is not this file.
+const file = `node_modules/lucide-static/icons/${name}.svg`;
 // Only the root <svg> loses its size; shapes inside keep their own width and height.
 const raw = readFileSync(file, "utf8")
   .replace(/<!--[\s\S]*?-->\s*/, "")
