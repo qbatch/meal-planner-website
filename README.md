@@ -19,7 +19,6 @@ Edit `src/config/site.ts`. Leave a value as `""` until it is decided.
 
 | Field | While empty |
 |---|---|
-| `url` | No canonical URLs and no sitemap. `robots.txt` does not mention one. |
 | `appStoreId` | The header and buttons say “Coming soon to the App Store”. The main button is “See how it works”. |
 | `supportEmail` | Support, privacy, and terms say “Contact details will be available at launch.” |
 | `legalCompanyName`, `legalEffectiveDate` | Privacy and terms show a draft notice and are `noindex`. |
@@ -30,6 +29,23 @@ When `appStoreId` is digits only, calls to action go to `https://apps.apple.com/
 Apple’s official badge is not drawn here. When the ID is set, put the badge file at `public/app-store-badge.svg`. The slot is marked in `src/components/StoreCta.astro`.
 
 `npm run og` redraws `public/og.png` and `public/apple-touch-icon.png` from `public/favicon.svg` and the site's illustrations.
+
+## Deploy
+
+`.github/workflows/deploy.yml` checks and builds every pull request. Each push to `main` is also published to GitHub Pages. To publish again without a change, open **Actions → Check and deploy → Run workflow**.
+
+The site is published at `https://mealplanner.lixul.com`. Two settings in the repository, under **Settings → Pages**, control this:
+
+- **Source** must be **GitHub Actions**.
+- **Custom domain** sets the address. After changing it, run the workflow again. No code changes are needed. Keep **Enforce HTTPS** on.
+
+The workflow passes the published address to the build as `SITE_URL`. Canonical URLs, the share image, the sitemap and every internal link follow from it. Write internal links with `path("/faq")` from `src/config/paths.ts`, so they also work without a custom domain, when Pages serves the site from a subfolder.
+
+To build as Pages does:
+
+```bash
+SITE_URL=https://mealplanner.lixul.com npm run build
+```
 
 ## Design
 

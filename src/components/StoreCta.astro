@@ -1,5 +1,6 @@
 ---
 import { existsSync } from "node:fs";
+import { path } from "../config/paths";
 import { appStoreUrl } from "../config/site";
 
 interface Props {
@@ -9,7 +10,7 @@ interface Props {
   compact?: boolean;
 }
 
-const { fallback = { href: "/#how-it-works", label: "See how it works" }, compact = false } = Astro.props;
+const { fallback = { href: path("/#how-it-works"), label: "See how it works" }, compact = false } = Astro.props;
 const href = appStoreUrl();
 const hasOfficialBadge = existsSync("public/app-store-badge.svg");
 ---
@@ -19,7 +20,7 @@ const hasOfficialBadge = existsSync("public/app-store-badge.svg");
     href ? (
       hasOfficialBadge && !compact ? (
         <a class="store-badge" href={href}>
-          <img src="/app-store-badge.svg" alt="Download on the App Store" width="156" height="52" />
+          <img src={path("/app-store-badge.svg")} alt="Download on the App Store" width="156" height="52" />
         </a>
       ) : (
         <a class:list={["button", compact && "button-small"]} href={href}>
