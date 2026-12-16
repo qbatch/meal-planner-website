@@ -1,19 +1,19 @@
 ---
+import { path } from "../config/paths";
 import { siteConfig } from "../config/site";
 import Wordmark from "./Wordmark.astro";
 
 const groups = [
-  { title: "App", links: [{ href: "/", label: "Home" }, { href: "/faq", label: "FAQ" }, { href: "/support", label: "Support" }] },
-  { title: "Legal", links: [{ href: "/privacy", label: "Privacy policy" }, { href: "/terms", label: "Terms of use" }] },
+  { title: "App", links: [{ href: path("/"), label: "Home" }, { href: path("/faq"), label: "FAQ" }, { href: path("/support"), label: "Support" }] },
+  { title: "Legal", links: [{ href: path("/privacy"), label: "Privacy policy" }, { href: path("/terms"), label: "Terms of use" }] },
 ];
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const owner = siteConfig.legalCompanyName.trim() || siteConfig.name;
 ---
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="/" aria-label={`${siteConfig.name}, home`}><Wordmark /></a>
+      <a class="brand" href={path("/")} aria-label={`${siteConfig.name}, home`}><Wordmark /></a>
       <p>Plan dinners, shop once, cook with confidence.</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
@@ -23,7 +23,7 @@ const owner = siteConfig.legalCompanyName.trim() || siteConfig.name;
             <p class="footer-title">{group.title}</p>
             <ul role="list">
               {group.links.map((link) => (
-                <li><a href={link.href} aria-current={link.href === path ? "page" : undefined}>{link.label}</a></li>
+                <li><a href={link.href} aria-current={link.href === Astro.url.pathname ? "page" : undefined}>{link.label}</a></li>
               ))}
             </ul>
           </div>

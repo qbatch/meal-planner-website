@@ -9,14 +9,14 @@ import IpadPlan from "../components/screens/IpadPlan.astro";
 import PlanScreen from "../components/screens/PlanScreen.astro";
 import WeekDemo from "../components/WeekDemo.astro";
 import { allergyNotice, faqItem, homeQuestionIds } from "../data/faq";
-import { appStoreUrl, siteConfig, siteOrigin } from "../config/site";
+import { appStoreUrl, siteConfig } from "../config/site";
 import { days, dinners, formatAmount, groceryList, menuWithWednesday } from "../data/week";
 import Base from "../layouts/Base.astro";
+import { path } from "../config/paths";
 
 const description =
   "MealPlanner plans a week of dinners for your household and turns them into one grocery list. Cook from large steps on iPhone and iPad.";
 const store = appStoreUrl();
-const origin = siteOrigin();
 const jsonLd: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -27,7 +27,7 @@ const jsonLd: Record<string, unknown> = {
   inLanguage: "en",
 };
 if (store) jsonLd.installUrl = store;
-if (origin) jsonLd.url = origin;
+if (Astro.site) jsonLd.url = new URL(path("/"), Astro.site).href;
 
 const quickPicks = [
   "Dairy", "Eggs", "Wheat & gluten", "Peanuts", "Tree nuts", "Soy", "Sesame", "Fish", "Shellfish", "Pork", "Mushrooms",
@@ -176,7 +176,7 @@ const garlicTotal = groceryList(menu).items.find((item) => item.name === "Garlic
       </p>
       <p>
         Planning, recipes, groceries and cooking all work without a connection. Only recipe photos need one, and only
-        a support request you choose to send reaches us. <a href="/privacy">Read the privacy policy</a>
+        a support request you choose to send reaches us. <a href={path("/privacy")}>Read the privacy policy</a>
       </p>
     </div>
   </section>
@@ -197,7 +197,7 @@ const garlicTotal = groceryList(menu).items.find((item) => item.name === "Garlic
   <section class="section wrap questions">
     <div>
       <h2>Good to know.</h2>
-      <p><a class="more" href="/faq">See all questions</a></p>
+      <p><a class="more" href={path("/faq")}>See all questions</a></p>
     </div>
     <div class="accordion">
       {

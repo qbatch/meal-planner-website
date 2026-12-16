@@ -5,8 +5,6 @@
  */
 export const siteConfig = {
   name: "MealPlanner",
-  /** Canonical origin, no trailing slash. Empty omits canonical URLs and the sitemap. */
-  url: "",
   /** Digits only, as in https://apps.apple.com/app/id1234567890 */
   appStoreId: "",
   supportEmail: "",
@@ -22,7 +20,6 @@ export type SiteConfig = {
 };
 
 export const launchFields = [
-  { key: "url", label: "Site URL" },
   { key: "appStoreId", label: "App Store ID" },
   { key: "supportEmail", label: "Support email" },
   { key: "legalCompanyName", label: "Legal company name" },
@@ -38,9 +35,13 @@ export function emptyLaunchFields(): Array<{ key: string; label: string }> {
   return launchFields.filter((field) => isBlank(siteConfig[field.key]));
 }
 
-export function siteOrigin(): string | null {
-  const url = siteConfig.url.trim().replace(/\/+$/, "");
-  return url.length > 0 ? url : null;
+/**
+ * The address the site is published at, with any subfolder and no trailing slash. The deploy
+ * workflow passes it in from the repository's Pages settings. Null in local builds.
+ */
+export function siteUrl(): string | null {
+  const url = (process.env.SITE_URL ?? "").trim().replace(/\/+$/, "");
+  return url.length > 0 ? url.replace(/^http:/, "https:") : null;
 }
 
 export function appStoreUrl(id: string = siteConfig.appStoreId): string | null {

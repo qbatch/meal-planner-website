@@ -2,6 +2,7 @@
 import { supportEmail } from "../config/site";
 import Icon from "../components/Icon.astro";
 import Base from "../layouts/Base.astro";
+import { path } from "../config/paths";
 
 const email = supportEmail();
 const description =
@@ -99,7 +100,7 @@ const fixes = [
         }
         <section>
           <h2>Something else?</h2>
-          <p>The <a href="/faq">FAQ</a> covers planning, groceries, cooking and your data.</p>
+          <p>The <a href={path("/faq")}>FAQ</a> covers planning, groceries, cooking and your data.</p>
         </section>
       </div>
     </div>

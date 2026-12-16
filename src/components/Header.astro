@@ -1,21 +1,21 @@
 ---
+import { path } from "../config/paths";
 import { siteConfig } from "../config/site";
 import StoreCta from "./StoreCta.astro";
 import Wordmark from "./Wordmark.astro";
 
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const links = [
-  { href: "/#how-it-works", label: "How it works" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/support", label: "Support" },
+  { href: path("/#how-it-works"), label: "How it works" },
+  { href: path("/faq"), label: "FAQ" },
+  { href: path("/support"), label: "Support" },
 ];
-const current = (href: string) => (href === path ? "page" : undefined);
+const current = (href: string) => (href === Astro.url.pathname ? "page" : undefined);
 ---
 
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-bar">
-    <a class="brand" href="/" aria-label={`${siteConfig.name}, home`}><Wordmark /></a>
+    <a class="brand" href={path("/")} aria-label={`${siteConfig.name}, home`}><Wordmark /></a>
     <nav class="nav-desktop" aria-label="Main">
       <ul role="list">
         {links.map((link) => <li><a href={link.href} aria-current={current(link.href)}>{link.label}</a></li>)}

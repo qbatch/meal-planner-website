@@ -1,4 +1,6 @@
 ---
+import { path } from "../config/paths";
+
 interface Props {
   /** A dish from src/illustrations/dishes.ts. */
   id: string;
@@ -11,7 +13,7 @@ const { id, class: className, eager = false } = Astro.props;
 
 <img
   class:list={["dish", className]}
-  src={`/dishes/${id}.svg`}
+  src={path(`/dishes/${id}.svg`)}
   alt=""
   width="400"
   height="408"

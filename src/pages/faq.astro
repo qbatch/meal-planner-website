@@ -1,6 +1,7 @@
 ---
 import { faqGroups } from "../data/faq";
 import Base from "../layouts/Base.astro";
+import { path } from "../config/paths";
 
 const description =
   "Answers about MealPlanner: accounts, planning dinners, the grocery list, cooking, offline use, and where data is stored.";
@@ -37,7 +38,7 @@ const description =
             </section>
           ))
         }
-        <p class="faq-more">Still stuck? <a href="/support">Go to support</a></p>
+        <p class="faq-more">Still stuck? <a href={path("/support")}>Go to support</a></p>
       </div>
     </div>
   </div>

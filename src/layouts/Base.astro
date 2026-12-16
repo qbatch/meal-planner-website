@@ -4,7 +4,8 @@ import figtree from "@fontsource-variable/figtree/files/figtree-latin-wght-norma
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
-import { appStoreUrl, siteConfig, siteOrigin } from "../config/site";
+import { appStoreUrl, siteConfig } from "../config/site";
+import { path } from "../config/paths";
 
 interface Props {
   title: string;
@@ -15,10 +16,8 @@ interface Props {
 }
 
 const { title, description, noindex = false, demo = false, jsonLd } = Astro.props;
-const pathname = Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/$/, "");
-const origin = siteOrigin();
-const canonical = origin ? `${origin}${pathname}` : null;
-const image = origin ? `${origin}/og.png` : "/og.png";
+const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : null;
+const image = Astro.site ? new URL(path("/og.png"), Astro.site).href : path("/og.png");
 const storeId = appStoreUrl() ? siteConfig.appStoreId.trim() : "";
 ---
 
@@ -46,8 +45,8 @@ const storeId = appStoreUrl() ? siteConfig.appStoreId.trim() : "";
     {storeId && <meta name="apple-itunes-app" content={`app-id=${storeId}`} />}
     <link rel="preload" href={youngSerif} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={path("/favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={path("/apple-touch-icon.png")} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
