@@ -7,12 +7,12 @@ export const siteConfig = {
   name: "MealPlanner",
   /** Digits only, as in https://apps.apple.com/app/id1234567890 */
   appStoreId: "",
-  supportEmail: "",
-  legalCompanyName: "",
+  legalCompanyName: "Qbatch LLC",
   /** Shown as written on the privacy policy. Empty keeps that page a draft. */
-  supportDataRetention: "",
+  supportDataRetention:
+    "We keep a support request until you ask us to delete it. To ask, send us a message from the app: open Settings, then Contact support.",
   /** Shown as written. Empty keeps the legal pages a draft. */
-  legalEffectiveDate: "",
+  legalEffectiveDate: "16 December 2026",
 } as const;
 
 export type SiteConfig = {
@@ -21,7 +21,6 @@ export type SiteConfig = {
 
 export const launchFields = [
   { key: "appStoreId", label: "App Store ID" },
-  { key: "supportEmail", label: "Support email" },
   { key: "legalCompanyName", label: "Legal company name" },
   { key: "supportDataRetention", label: "Support data retention" },
   { key: "legalEffectiveDate", label: "Legal effective date" },
@@ -48,11 +47,6 @@ export function appStoreUrl(id: string = siteConfig.appStoreId): string | null {
   const trimmed = id.trim();
   if (!/^\d+$/.test(trimmed)) return null;
   return `https://apps.apple.com/app/id${trimmed}`;
-}
-
-export function supportEmail(): string | null {
-  const email = siteConfig.supportEmail.trim();
-  return email.length > 0 ? email : null;
 }
 
 export function privacyIsDraft(): boolean {

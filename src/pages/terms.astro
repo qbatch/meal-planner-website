@@ -1,11 +1,10 @@
 ---
 import DraftNotice from "../components/DraftNotice.astro";
 import { allergyNotice } from "../data/faq";
-import { siteConfig, supportEmail, termsAreDraft, termsDraftGaps } from "../config/site";
+import { siteConfig, termsAreDraft, termsDraftGaps } from "../config/site";
 import Base from "../layouts/Base.astro";
 
 const draft = termsAreDraft();
-const email = supportEmail();
 const company = siteConfig.legalCompanyName.trim();
 const effective = siteConfig.legalEffectiveDate.trim();
 const description =
@@ -58,15 +57,7 @@ const sections = [
 
         <section id="contact">
           <h2>Contact</h2>
-          {
-            email ? (
-              <p>
-                <a href={`mailto:${email}`}>{email}</a>
-              </p>
-            ) : (
-              <p>Contact details will be available at launch.</p>
-            )
-          }
+          <p>To reach {company || "us"}, open the app and go to Settings, then Contact support. Replies arrive in the app.</p>
         </section>
       </div>
     </div>

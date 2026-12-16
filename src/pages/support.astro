@@ -1,10 +1,7 @@
 ---
-import { supportEmail } from "../config/site";
-import Icon from "../components/Icon.astro";
 import Base from "../layouts/Base.astro";
 import { path } from "../config/paths";
 
-const email = supportEmail();
 const description =
   "Help with MealPlanner: dinners that do not match your rules, empty days, recipe photos, the grocery list, and resetting the app.";
 
@@ -63,23 +60,16 @@ const fixes = [
     <section class="contact" id="contact">
       <div class="contact-main">
         <h2>Contact us</h2>
-        {
-          email ? (
-            <a class="button" href={`mailto:${email}`}>
-              <Icon name="mail" size={20} /> {email}
-            </a>
-          ) : (
-            <p>Contact details will be available at launch.</p>
-          )
-        }
+        <p>Send us a message from the app: open Settings, then Contact support. Our replies arrive there too.</p>
       </div>
       <div class="contact-include">
-        <p>When you write, please include:</p>
+        <p>It helps to tell us:</p>
         <ul>
-          <li>your device, such as iPad Air</li>
-          <li>your iOS or iPadOS version</li>
-          <li>your app version, shown in Settings, under About</li>
+          <li>what you were doing, and what happened</li>
+          <li>what you expected instead</li>
+          <li>a screenshot, if it shows the problem</li>
         </ul>
+        <p class="contact-note">Your app version, iOS version and device type are sent with the message.</p>
       </div>
     </section>
 

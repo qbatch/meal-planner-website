@@ -28,8 +28,59 @@
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 0.75rem;
   min-height: 5rem;
+}
+
+.header-bar > .brand {
+  margin-right: auto;
+}
+
+.theme-toggle {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--muted);
+}
+
+/* The icon shows the mode the button switches to. */
+.theme-toggle .icon {
+  grid-area: 1 / 1;
+}
+
+.theme-toggle .icon:last-child,
+:root[data-theme="dark"] .theme-toggle .icon:first-child {
+  visibility: hidden;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon:last-child {
+  visibility: visible;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon:first-child {
+    visibility: hidden;
+  }
+
+  :root:not([data-theme="light"]) .theme-toggle .icon:last-child {
+    visibility: visible;
+  }
+}
+
+@media (scripting: none) {
+  .theme-toggle {
+    display: none;
+  }
 }
 
 .brand,
@@ -132,6 +183,17 @@
   border-top: 1px solid var(--line);
 }
 
+@media (max-width: 60rem) {
+  .nav-desktop,
+  .nav-desktop ul {
+    gap: 1.5rem;
+  }
+
+  .nav-desktop .status {
+    padding-left: 1.5rem;
+  }
+}
+
 @media (max-width: 52rem) {
   .nav-desktop {
     display: none;
@@ -142,7 +204,23 @@
   }
 
   .header-bar {
+    gap: 0.25rem;
     min-height: 4.25rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .site-header .wordmark {
+    gap: 0.375rem;
+  }
+
+  .site-header .mark {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+
+  .site-header .wordmark-name {
+    font-size: 1.125rem;
   }
 }
 

@@ -20,7 +20,6 @@ Edit `src/config/site.ts`. Leave a value as `""` until it is decided.
 | Field | While empty |
 |---|---|
 | `appStoreId` | The header and buttons say “Coming soon to the App Store”. The main button is “See how it works”. |
-| `supportEmail` | Support, privacy, and terms say “Contact details will be available at launch.” |
 | `legalCompanyName`, `legalEffectiveDate` | Privacy and terms show a draft notice and are `noindex`. |
 | `supportDataRetention` | The privacy page stays a draft and `noindex`. When set, the text is shown as written. |
 
@@ -46,6 +45,10 @@ To build as Pages does:
 ```bash
 SITE_URL=https://mealplanner.lixul.com npm run build
 ```
+
+## Light and dark
+
+The site follows the device until the header button is used. `src/scripts/theme.ts` saves a different choice in the browser, and `src/layouts/Base.astro` applies it before first paint. Both set `data-theme` on `<html>`.
 
 ## Design
 

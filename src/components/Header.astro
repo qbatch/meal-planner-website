@@ -1,6 +1,7 @@
 ---
 import { path } from "../config/paths";
 import { siteConfig } from "../config/site";
+import Icon from "./Icon.astro";
 import StoreCta from "./StoreCta.astro";
 import Wordmark from "./Wordmark.astro";
 
@@ -22,6 +23,10 @@ const current = (href: string) => (href === Astro.url.pathname ? "page" : undefi
       </ul>
       <StoreCta compact />
     </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark mode">
+      <Icon name="moon" size={22} />
+      <Icon name="sun" size={22} />
+    </button>
     <details class="nav-mobile" data-menu>
       <summary>Menu</summary>
       <div class="menu-panel">
@@ -37,6 +42,9 @@ const current = (href: string) => (href === Astro.url.pathname ? "page" : undefi
 </header>
 
 <script>
+  import { startTheme } from "../scripts/theme";
+  startTheme();
+
   // Close the menu after choosing a link on the same page, on Escape, or on a tap outside.
   const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
   document.addEventListener("click", (event) => {

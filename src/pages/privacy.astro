@@ -1,11 +1,10 @@
 ---
 import DraftNotice from "../components/DraftNotice.astro";
-import { privacyDraftGaps, privacyIsDraft, siteConfig, supportEmail } from "../config/site";
+import { privacyDraftGaps, privacyIsDraft, siteConfig } from "../config/site";
 import Base from "../layouts/Base.astro";
 
 const draft = privacyIsDraft();
 const gaps = privacyDraftGaps();
-const email = supportEmail();
 const company = siteConfig.legalCompanyName.trim();
 const effective = siteConfig.legalEffectiveDate.trim();
 const retention = siteConfig.supportDataRetention.trim();
@@ -104,19 +103,15 @@ const sections = [
         <section id="website">
           <h2>This website</h2>
           <p>This website sets no cookies and uses no analytics.</p>
+          <p>If you use the light and dark mode button, your choice is saved in your browser. It is not sent to us.</p>
+          <p>The site is hosted on GitHub Pages. Like any web host, GitHub receives the IP address of each visitor.</p>
         </section>
 
         <section id="contact">
           <h2>Contact</h2>
-          {
-            email ? (
-              <p>
-                <a href={`mailto:${email}`}>{email}</a>
-              </p>
-            ) : (
-              <p>Contact details will be available at launch.</p>
-            )
-          }
+          <p>
+            For questions about this policy or your data, open the app and go to Settings, then Contact support. Replies arrive in the app.
+          </p>
         </section>
       </div>
     </div>

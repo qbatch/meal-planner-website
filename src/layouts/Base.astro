@@ -27,6 +27,13 @@ const storeId = appStoreUrl() ? siteConfig.appStoreId.trim() : "";
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {demo && <script is:inline>document.documentElement.dataset.demo = "pending";</script>}
+    <script is:inline>
+      // A saved light or dark choice, applied before first paint. See src/scripts/theme.ts.
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}

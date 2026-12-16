@@ -191,9 +191,8 @@
   margin-top: 1rem;
 }
 
-.contact-main .button {
-  margin-top: 1.5rem;
-  overflow-wrap: anywhere;
+.contact-note {
+  margin-top: 0.75rem;
 }
 
 .contact-include ul {
