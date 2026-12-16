@@ -2,32 +2,48 @@
 import { readFileSync } from "node:fs";
 
 const names = [
-  "arrow-left",
-  "arrow-right",
+  "arrow-left-right",
   "book-open",
   "calendar",
+  "carrot",
   "check",
-  "ellipsis",
+  "chevron-left",
+  "chevron-right",
+  "circle-ellipsis",
+  "clock",
+  "cooking-pot",
+  "fish",
+  "info",
+  "list",
   "lock",
   "lock-open",
+  "mail",
+  "minus",
+  "moon",
+  "plus",
   "settings",
+  "share",
   "shopping-cart",
+  "users",
+  "wand-sparkles",
   "x",
 ] as const;
 
 interface Props {
   name: (typeof names)[number];
-  size?: number;
+  /** A number of pixels, or any CSS length. */
+  size?: number | string;
 }
 
 const { name, size = 24 } = Astro.props;
 const file = new URL(`../../node_modules/lucide-static/icons/${name}.svg`, import.meta.url);
+// Only the root <svg> loses its size; shapes inside keep their own width and height.
 const raw = readFileSync(file, "utf8")
   .replace(/<!--[\s\S]*?-->\s*/, "")
-  .replace(/\s(?:width|height|class)="[^"]*"/g, "")
-  .replace(
-    "<svg",
-    `<svg width="${size}" height="${size}" aria-hidden="true" focusable="false"`,
+  .replace(/<svg[^>]*>/, (tag) =>
+    tag
+      .replace(/\s(?:width|height|class)="[^"]*"/g, "")
+      .replace("<svg", `<svg class="icon" width="${size}" height="${size}" aria-hidden="true" focusable="false"`),
   );
 ---
 

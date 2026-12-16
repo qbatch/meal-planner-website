@@ -1,0 +1,242 @@
+/* Header, footer, buttons and other parts every page shares. */
+
+.skip {
+  position: fixed;
+  z-index: 50;
+  top: 0.75rem;
+  left: var(--gutter);
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.site-header {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+  background: var(--bg);
+}
+
+.header-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 5rem;
+}
+
+.brand,
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.mark {
+  width: 2rem;
+  height: 2rem;
+}
+
+.wordmark-name {
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+}
+
+.nav-desktop,
+.nav-desktop ul {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-desktop a:not(.button),
+.menu-panel a:not(.button),
+.footer-nav a {
+  min-width: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-desktop a:not(.button):hover,
+.menu-panel a:not(.button):hover,
+.footer-nav a:hover,
+.nav-desktop [aria-current],
+.menu-panel [aria-current] {
+  color: var(--accent);
+}
+
+.nav-desktop .status {
+  padding-left: 2rem;
+  border-left: 1px solid var(--line);
+}
+
+.nav-mobile {
+  display: none;
+}
+
+.nav-mobile summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 1.125rem;
+  border-radius: 999px;
+  background: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu-panel {
+  position: absolute;
+  top: calc(100% - 0.25rem);
+  right: 0;
+  left: 0;
+  padding: 1rem 1.5rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--card);
+  background: var(--surface);
+  box-shadow: var(--lift);
+}
+
+.menu-panel li + li {
+  border-top: 1px solid var(--line);
+}
+
+.menu-panel a:not(.button) {
+  width: 100%;
+  min-height: 3.25rem;
+  font-size: 1.125rem;
+}
+
+.menu-panel .cta {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 52rem) {
+  .nav-desktop {
+    display: none;
+  }
+
+  .nav-mobile {
+    display: block;
+  }
+
+  .header-bar {
+    min-height: 4.25rem;
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease-out,
+    transform 0.15s ease-out;
+}
+
+.button:hover {
+  background: var(--accent-strong);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button-small {
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  font-size: 1rem;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.status {
+  color: var(--soft);
+  font-size: 1rem;
+}
+
+.site-footer {
+  margin-top: var(--section);
+  padding-block: 3.5rem 2.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2.5rem 4rem;
+}
+
+.footer-brand p,
+.footer-legal,
+.footer-title {
+  color: var(--soft);
+}
+
+.footer-brand p {
+  margin-top: 0.5rem;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 5rem;
+}
+
+.footer-title {
+  margin-bottom: 0.25rem;
+}
+
+.footer-legal {
+  grid-column: 1 / -1;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 44rem) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

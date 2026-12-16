@@ -1,120 +1,94 @@
-const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/**
+ * The hero demo: empty plates, a planned week, and the grocery list it needs.
+ * The phase is on <html data-demo>, set before first paint, so CSS does the showing.
+ */
+type Phase = "pending" | "playing" | "done";
+
+const PLAY_MS = 1500;
 
 export function startDemo(): void {
   const root = document.querySelector<HTMLElement>("[data-demo]");
-  if (!root) return;
+  const plan = root?.querySelector<HTMLButtonElement>("[data-plan]");
+  const swap = root?.querySelector<HTMLButtonElement>("[data-swap]");
+  const live = root?.querySelector<HTMLElement>("[data-live]");
+  if (!root || !plan || !swap || !live) return;
 
-  const plan = root.querySelector<HTMLButtonElement>("[data-plan]");
-  const live = root.querySelector<HTMLElement>("[data-live]");
-  let timer = 0;
+  const page = document.documentElement;
+  const days = [...root.querySelectorAll<HTMLElement>("[data-day]")];
+  const lists = [...root.querySelectorAll<HTMLElement>("[data-list]")];
+  const choices = lists.map((list) => list.dataset.view ?? "");
+  let choice = 0;
   let selected = "";
 
   const say = (message: string) => {
-    if (live) live.textContent = message;
+    live.textContent = message;
   };
 
-  const setPhase = (phase: "pending" | "playing" | "done") => {
-    document.documentElement.dataset.demo = phase;
-    if (plan) {
-      plan.disabled = phase === "playing";
-      plan.textContent = phase === "done" ? "Play again" : "Plan my week";
+  const setPhase = (phase: Phase) => {
+    page.dataset.demo = phase;
+    plan.disabled = phase === "playing";
+    const label = plan.querySelector("[data-plan-label]");
+    if (label) label.textContent = { pending: "Plan my week", playing: "Planning…", done: "Start over" }[phase];
+  };
+
+  const select = (name: string) => {
+    selected = name;
+    let used: string[] = [];
+    for (const item of root.querySelectorAll<HTMLButtonElement>("[data-item]")) {
+      const on = item.dataset.item === name;
+      item.setAttribute("aria-pressed", String(on));
+      if (on && !item.closest("[hidden]")) {
+        used = (item.dataset.days ?? "").split(" ");
+        say(`${name}: for ${item.dataset.dinners}.`);
+      }
+    }
+    if (used.length === 0) selected = "";
+    for (const day of days) {
+      day.classList.toggle("is-used", used.includes(day.dataset.day ?? ""));
+      day.classList.toggle("is-unused", used.length > 0 && !used.includes(day.dataset.day ?? ""));
     }
   };
 
-  const showView = (choice: string) => {
-    root.querySelectorAll<HTMLElement>("[data-view]").forEach((element) => {
-      element.classList.toggle("is-off", element.dataset.view !== choice);
-    });
-    root.querySelectorAll<HTMLButtonElement>("[data-swap]").forEach((button) => {
-      button.setAttribute("aria-pressed", button.dataset.swap === choice ? "true" : "false");
-    });
-  };
-
-  const clearHighlight = () => {
-    selected = "";
-    root.querySelectorAll(".day").forEach((day) => day.classList.remove("is-hit", "is-dim"));
-    root.querySelectorAll<HTMLButtonElement>(".g-item").forEach((button) => {
-      button.setAttribute("aria-pressed", "false");
-    });
-  };
-
-  const visibleItem = (key: string) => {
-    const list = root.querySelector<HTMLElement>(".grocery-result:not(.is-off)");
-    return list?.querySelector<HTMLButtonElement>(`[data-key="${key}"]`) ?? null;
-  };
-
-  const highlight = (key: string, lead = "") => {
-    clearHighlight();
-    const item = visibleItem(key);
-    if (!item) {
-      say(lead ? `${lead}Grocery list updated.` : "That item is no longer on the list.");
-      return;
+  const showWednesday = (index: number) => {
+    const scroll = lists[choice]?.querySelector(".sheet-scroll")?.scrollTop ?? 0;
+    choice = index;
+    for (const element of root.querySelectorAll<HTMLElement>("[data-view]")) {
+      element.hidden = element.dataset.view !== choices[index];
     }
-    selected = key;
-    item.setAttribute("aria-pressed", "true");
-    const days = (item.dataset.days ?? "").split(" ").filter(Boolean);
-    root.querySelectorAll<HTMLElement>(".day").forEach((day) => {
-      const id = day.dataset.day ?? "";
-      day.classList.add(days.includes(id) ? "is-hit" : "is-dim");
-    });
-    const name = item.dataset.name ?? "That item";
-    const dinners = item.dataset.dinners ?? "the planned dinners";
-    say(`${lead}${name}. Used by ${dinners}.`);
+    const next = lists[index]?.querySelector(".sheet-scroll");
+    if (next) next.scrollTop = scroll;
   };
 
-  const currentChoice = () =>
-    root.querySelector<HTMLButtonElement>("[data-swap][aria-pressed='true']")?.dataset.swap ?? "pasta";
+  const finish = () => {
+    setPhase("done");
+    say("Planned 7 dinners. The grocery list is ready.");
+  };
 
-  plan?.addEventListener("click", () => {
-    window.clearTimeout(timer);
-    if (document.documentElement.dataset.demo === "done") {
-      showView("pasta");
-      clearHighlight();
+  plan.addEventListener("click", () => {
+    const restarting = page.dataset.demo === "done";
+    select("");
+    showWednesday(0);
+    if (restarting) {
       setPhase("pending");
-      say("Week cleared.");
-      return;
+      say("The week is empty again.");
+    } else if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish();
+    } else {
+      setPhase("playing");
+      window.setTimeout(finish, PLAY_MS);
     }
-    showView("pasta");
-    clearHighlight();
-    if (reducedMotion()) {
-      setPhase("done");
-      say("Week planned. Seven dinners, and the grocery list is ready.");
-      return;
-    }
-    setPhase("playing");
-    say("Planning the week.");
-    timer = window.setTimeout(() => {
-      setPhase("done");
-      say("Week planned. Seven dinners, and the grocery list is ready.");
-    }, 1300);
+  });
+
+  swap.addEventListener("click", () => {
+    const keep = selected;
+    showWednesday((choice + 1) % choices.length);
+    select(keep);
+    const dinner = root.querySelector('[data-day="wed"] .day-dinner:not([hidden])')?.textContent?.replace(/\s+/g, " ").trim();
+    say(`Wednesday is now ${dinner}. The grocery list has changed to match.`);
   });
 
   root.addEventListener("click", (event) => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-
-    const swap = target.closest<HTMLButtonElement>("[data-swap]");
-    if (swap?.dataset.swap) {
-      const choice = swap.dataset.swap;
-      if (choice === currentChoice()) return;
-      const keep = selected;
-      showView(choice);
-      const dinner = swap.textContent?.replace(/\s+/g, " ").trim() ?? "another dinner";
-      if (keep) highlight(keep, `Wednesday is now ${dinner}. `);
-      else say(`Wednesday is now ${dinner}. Grocery list updated.`);
-      return;
-    }
-
-    const item = target.closest<HTMLButtonElement>(".g-item");
-    if (!item || item.closest(".is-off")) return;
-    const key = item.dataset.key ?? "";
-    const name = item.dataset.name ?? "That item";
-    if (!key) return;
-    if (selected === key) {
-      clearHighlight();
-      say(`${name} cleared.`);
-      return;
-    }
-    highlight(key);
+    const item = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("[data-item]") : null;
+    if (item?.dataset.item) select(item.dataset.item === selected ? "" : item.dataset.item);
   });
 }

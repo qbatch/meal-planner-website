@@ -1,40 +1,41 @@
 ---
-import { appStoreUrl } from "../config/site";
 import { existsSync } from "node:fs";
+import { appStoreUrl } from "../config/site";
 
 interface Props {
-  showStatus?: boolean;
+  /** The main button before launch, when there is no App Store page yet. */
+  fallback?: { href: string; label: string };
+  /** The header has room for one thing: the button, or the status. */
+  compact?: boolean;
 }
 
-const { showStatus = false } = Astro.props;
+const { fallback = { href: "/#how-it-works", label: "See how it works" }, compact = false } = Astro.props;
 const href = appStoreUrl();
-const badgePath = new URL("../../public/app-store-badge.svg", import.meta.url);
-const hasOfficialBadge = existsSync(badgePath);
+const hasOfficialBadge = existsSync("public/app-store-badge.svg");
 ---
 
-<div class="cta">
+<div class:list={["cta", compact && "cta-compact"]}>
   {
     href ? (
-      <a class="button" href={href}>
-        View on the App Store
-      </a>
+      hasOfficialBadge && !compact ? (
+        <a class="store-badge" href={href}>
+          <img src="/app-store-badge.svg" alt="Download on the App Store" width="156" height="52" />
+        </a>
+      ) : (
+        <a class:list={["button", compact && "button-small"]} href={href}>
+          {compact ? "Get the app" : "View on the App Store"}
+        </a>
+      )
     ) : (
-      <a class="button" href="/#how-it-works">
-        See how it works
-      </a>
+      <Fragment>
+        {!compact && (
+          <a class="button" href={fallback.href}>
+            {fallback.label}
+          </a>
+        )}
+        <p class="status">Coming soon to the App Store</p>
+      </Fragment>
     )
   }
-  {
-    showStatus && !href && (
-      <p class="status">Coming soon to the App Store</p>
-    )
-  }
-  {
-    href && hasOfficialBadge && (
-      <a class="store-badge" href={href}>
-        <img src="/app-store-badge.svg" alt="Download on the App Store" width="135" height="40" />
-      </a>
-    )
-  }
-  <!-- APP_STORE_BADGE: when the App Store ID is set, drop Apple's official badge at public/app-store-badge.svg. Do not redraw it. -->
+  {/* APP_STORE_BADGE: put Apple's official badge at public/app-store-badge.svg. Do not redraw it. */}
 </div>

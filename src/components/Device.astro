@@ -1,14 +1,28 @@
 ---
 interface Props {
   kind?: "phone" | "ipad";
+  theme?: "light" | "dark";
+  class?: string;
 }
 
-const { kind = "phone" } = Astro.props;
+const { kind = "phone", theme, class: className } = Astro.props;
 ---
 
-<div class:list={["device", `device-${kind}`]} aria-hidden="true">
-  {kind === "phone" && <span class="island"></span>}
-  <div class="device-screen">
+<div class:list={["device", `device-${kind}`, className]} aria-hidden="true">
+  <div class:list={["device-screen", theme && `theme-${theme}`]}>
+    {
+      kind === "phone" && (
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="island" />
+          <svg viewBox="0 0 27 13" class="battery">
+            <rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".45" />
+            <rect x="2.3" y="2.3" width="19.4" height="8.4" rx="2.1" fill="currentColor" />
+            <path d="M25 4.4v4.2a2.2 2.2 0 0 0 0-4.2Z" fill="currentColor" opacity=".5" />
+          </svg>
+        </div>
+      )
+    }
     <slot />
   </div>
 </div>

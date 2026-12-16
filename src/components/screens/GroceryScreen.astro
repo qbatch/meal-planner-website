@@ -1,46 +1,53 @@
 ---
+import { groceryList, menuWithWednesday } from "../../data/week";
 import Icon from "../Icon.astro";
+import TabBar from "./TabBar.astro";
+
+const list = groceryList(menuWithWednesday("pasta"));
+/** Checked items move to the cart, so these are not in the sections. */
+const inCart = ["Broccoli", "Carrots", "Fresh basil", "Fresh ginger", "Green beans", "Limes", "Spinach"];
+const sections = list.sections.map((section) => ({
+  ...section,
+  items: section.items.filter((item) => !inCart.includes(item.name)),
+}));
+/** The shortest dinner name fits the row best. */
+const shortest = (names: readonly string[]) => [...names].sort((a, b) => a.length - b.length)[0];
+const icons = { Produce: "carrot", "Meat & Seafood": "fish" } as const;
 ---
 
-<div class="app">
-  <div class="app-bar">
-    <p class="app-title">Groceries</p>
+<div class="m-app">
+  <div class="m-header">
+    <p class="m-title">Groceries</p>
+    <p class="m-controls"><Icon name="plus" size="1.4em" /><Icon name="share" size="1.3em" /></p>
   </div>
-  <div class="app-body">
-    <div class="g-summary">
-      <p class="g-summary-title">This week</p>
-      <p class="g-summary-meta">Dec 14–20 · 7 dinners</p>
-      <div class="g-progress" aria-hidden="true"><span style="width: 18%"></span></div>
-      <p class="g-progress-label">5 of 28 in cart</p>
+  <div class="m-body">
+    <div class="m-summary">
+      <p class="m-summary-title">This week <Icon name="calendar" size="1.2em" /></p>
+      <p class="m-caption">14 – 20 Dec · 7 dinners</p>
+      <div class="m-progress"><span style={`width:${(inCart.length / list.items.length) * 100}%`}></span></div>
+      <p class="m-small">{inCart.length} of {list.items.length} in cart</p>
     </div>
-    <p class="dept">Produce</p>
-    <div class="g-row is-checked">
-      <span class="tick is-on"><Icon name="check" size={14} /></span>
-      <span class="g-copy"><span class="g-name">Lemons</span><span class="g-for">For Monday, Friday</span></span>
-      <span class="g-amt">3</span>
-    </div>
-    <div class="g-row">
-      <span class="tick"></span>
-      <span class="g-copy"><span class="g-name">Potatoes</span><span class="g-for">For Monday</span></span>
-      <span class="g-amt">1.5 lb</span>
-    </div>
-    <p class="dept">Meat & Seafood</p>
-    <div class="g-row">
-      <span class="tick"></span>
-      <span class="g-copy"><span class="g-name">Chicken thighs</span><span class="g-for">For Monday, Sunday</span></span>
-      <span class="g-amt">3 lb</span>
-    </div>
-    <p class="dept">Pantry</p>
-    <div class="g-row">
-      <span class="tick"></span>
-      <span class="g-copy"><span class="g-name">Long-grain rice</span><span class="g-for">For Thursday, Saturday, Sunday</span></span>
-      <span class="g-amt">4 cups</span>
-    </div>
+    {
+      sections.slice(0, 2).map((section) => (
+        <div>
+          <p class="m-dept">
+            <Icon name={icons[section.department as keyof typeof icons]} size="1.2em" /> {section.department}
+          </p>
+          <div class="m-rows">
+            {section.items.map((item) => (
+              <div class="m-row">
+                <span class="m-check" />
+                <span class="m-row-copy">
+                  <b>{item.name}</b>
+                  <span>For {shortest(item.dinners)}{item.dinners.length > 1 && ` and ${item.dinners.length - 1} more`}</span>
+                </span>
+                <span class="m-amount">{item.amount}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
   </div>
-  <div class="tabbar">
-    <span class="tab"><Icon name="calendar" size={18} /><span>Plan</span></span>
-    <span class="tab"><Icon name="book-open" size={18} /><span>Recipes</span></span>
-    <span class="tab is-current"><Icon name="shopping-cart" size={18} /><span>Groceries</span></span>
-    <span class="tab"><Icon name="settings" size={18} /><span>Settings</span></span>
-  </div>
+  <TabBar current="Groceries" />
 </div>

@@ -4,13 +4,15 @@ import Base from "../layouts/Base.astro";
 ---
 
 <Base title="Page not found · MealPlanner" description="This page isn’t on the MealPlanner site." noindex>
-  <div class="wrap not-found">
-    <Dish id="soup" />
-    <h1>This page isn’t here.</h1>
-    <p>The address may be mistyped, or the link may be out of date.</p>
-    <div class="not-found-links">
-      <a href="/">Home</a>
-      <a href="/support">Support</a>
+  <div class="wrap lost">
+    <div>
+      <h1>Nothing left on this plate.</h1>
+      <p class="lede">The page may have moved, or the address may have a typo.</p>
+      <p class="lost-links">
+        <a class="button" href="/">Go to the home page</a>
+        <a href="/support">Get support</a>
+      </p>
     </div>
+    <Dish id="crumbs" eager />
   </div>
 </Base>

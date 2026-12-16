@@ -25,31 +25,32 @@ const sections = [
 ---
 
 <Base title="Privacy policy · MealPlanner" description={description} noindex={draft}>
-  <div class="wrap page">
+  <div class="wrap">
     <header class="page-head">
       <h1>Privacy policy</h1>
       <p class="lede">What stays on your device, what a support request can include, and what this website does.</p>
-      {company && <p class="lede" style="margin-top: 0.75rem">Published by {company}.</p>}
-      {effective && <p class="offline-note">Effective {effective}.</p>}
+      {company && <p class="soft page-note">Published by {company}.</p>}
+      {effective && <p class="soft page-note">Effective {effective}.</p>}
     </header>
     <DraftNotice gaps={gaps} />
 
-    <div class="summary-box">
-      <p>Your household, exclusions, plans, favourites and grocery lists stay on the device. They are not sent to us.</p>
-      <p>There are no accounts, ads, analytics or tracking.</p>
-      <p>Information reaches a support server only when you use in-app support, and only the items listed below.</p>
-      <p>This website sets no cookies and uses no analytics.</p>
-    </div>
-
     <div class="docs">
-      <nav class="docs-toc" aria-label="On this page">
-        <ul>
+      <nav class="toc" aria-label="On this page">
+        <ul role="list">
           {sections.map((section) => (
             <li><a href={`#${section.id}`}>{section.title}</a></li>
           ))}
         </ul>
       </nav>
-      <div class="docs-main">
+      <div class="prose">
+        <div class="summary">
+          <h2>In short</h2>
+          <p>Your household, exclusions, plans, favourites and grocery lists stay on the device. They are not sent to us.</p>
+          <p>There are no accounts, ads, analytics or tracking.</p>
+          <p>Information reaches a support server only when you use in-app support, and only the items listed below.</p>
+          <p>This website sets no cookies and uses no analytics.</p>
+        </div>
+
         <section id="device">
           <h2>On your device</h2>
           <p>

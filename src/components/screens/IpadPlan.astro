@@ -1,39 +1,33 @@
 ---
-import Dish from "../Dish.astro";
 import Icon from "../Icon.astro";
+import DinnerCard from "./DinnerCard.astro";
 
-const columns = [
-  { day: "Monday", date: "16 Dec", today: true, dish: "chicken", name: "Lemon herb chicken with potatoes", time: "45 min" },
-  { day: "Tuesday", date: "17 Dec", today: false, dish: "tacos", name: "Black bean tacos", time: "25 min" },
-  { day: "Wednesday", date: "18 Dec", today: false, dish: "pasta", name: "Tomato basil pasta", time: "30 min" },
+const days = [
+  { day: "Monday", date: "14 Dec", dish: "chicken", today: true },
+  { day: "Tuesday", date: "15 Dec", dish: "tacos", locked: true },
+  { day: "Wednesday", date: "16 Dec", dish: "pasta" },
+  { day: "Thursday", date: "17 Dec", dish: "stirfry" },
+  { day: "Friday", date: "18 Dec", dish: "salmon" },
+  { day: "Saturday", date: "19 Dec", dish: "curry" },
 ];
 ---
 
-<div class="ipad">
-  <div class="ipad-side">
-    <p class="ipad-brand">MealPlanner</p>
-    <span class="side-row is-current"><Icon name="calendar" size={16} /> Plan</span>
-    <span class="side-row"><Icon name="book-open" size={16} /> Recipes</span>
-    <span class="side-row"><Icon name="shopping-cart" size={16} /> Groceries</span>
-    <span class="side-row"><Icon name="settings" size={16} /> Settings</span>
+<div class="m-ipad">
+  <div class="m-sidebar">
+    <p class="m-title">MealPlanner</p>
+    <p class="m-side is-current"><Icon name="calendar" size="1.3em" /> Plan</p>
+    <p class="m-side"><Icon name="book-open" size="1.3em" /> Recipes</p>
+    <p class="m-side"><Icon name="shopping-cart" size="1.3em" /> Groceries</p>
+    <p class="m-side"><Icon name="settings" size="1.3em" /> Settings</p>
   </div>
-  <div class="ipad-main">
-    <p class="app-title">This week</p>
-    <div class="ipad-cols">
-      {
-        columns.map((column) => (
-          <div class="ipad-col">
-            <p class="day-label">
-              <span>{column.day}</span>
-              {column.today && <span class="today-pill">Today</span>}
-            </p>
-            <p class="day-date">{column.date}</p>
-            <div class="meal-photo"><Dish id={column.dish} /></div>
-            <p class="meal-name">{column.name}</p>
-            <p class="meal-meta">{column.time}</p>
-          </div>
-        ))
-      }
+  <div class="m-ipad-main">
+    <div class="m-header">
+      <div>
+        <p class="m-title">This week</p>
+        <p class="m-caption">14 – 20 Dec</p>
+      </div>
+      <p class="m-controls"><Icon name="chevron-left" size="1.4em" /><Icon name="chevron-right" size="1.4em" /></p>
     </div>
+    <div class="m-grid">{days.map((day) => <DinnerCard {...day} />)}</div>
   </div>
 </div>

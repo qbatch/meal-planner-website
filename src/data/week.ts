@@ -137,6 +137,7 @@ export const dinners: Record<string, Dinner> = {
       line("Curry powder", 2, "tsp", "Spices & Seasonings"),
       line("Long-grain rice", 1.5, "cup", "Pantry"),
       line("Fresh ginger", 1, "tbsp", "Produce"),
+      line("Spinach", 5, "oz", "Produce"),
     ],
   },
   soup: {
@@ -330,7 +331,7 @@ function checkList(choice: WednesdayChoice, count: number, checks: Array<[string
   for (const [name, amount, dayIds] of checks) expectItem(list, name, amount, dayIds);
 }
 
-checkList("pasta", 28, [
+checkList("pasta", 29, [
   ["Garlic", "10 cloves", "mon wed thu fri"],
   ["Lemons", "3", "mon fri"],
   ["Tomatoes", "2.5 lb", "wed sat"],
@@ -346,12 +347,12 @@ checkList("mushroom", 29, [
   ["Garlic", "9 cloves", "mon wed thu fri"],
   ["Tomatoes", "1 lb", "sat"],
   ["Mushrooms", "10 oz", "wed"],
-  ["Spinach", "5 oz", "wed"],
+  ["Spinach", "10 oz", "wed sat"],
   ["Olive oil", "4 tbsp", "mon wed fri"],
   ["Parmesan", "2 oz", "wed"],
 ]);
 
-checkList("shrimp", 28, [
+checkList("shrimp", 29, [
   ["Garlic", "10 cloves", "mon wed thu fri"],
   ["Lemons", "4", "mon wed fri"],
   ["Shrimp", "1.5 lb", "wed"],

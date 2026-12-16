@@ -2,17 +2,17 @@
 import Icon from "../Icon.astro";
 ---
 
-<div class="app app-cook">
-  <div class="cook-top">
-    <span class="icon-btn"><Icon name="x" size={18} /></span>
-    <p class="cook-title">Lemon herb chicken with potatoes</p>
-    <span class="text-action">Ingredients</span>
+<div class="m-app m-cook">
+  <div class="m-cook-top">
+    <span class="m-round"><Icon name="x" size="1.3em" /></span>
+    <p>Lemon herb chicken with potatoes</p>
+    <span class="m-round"><Icon name="list" size="1.3em" /></span>
   </div>
-  <div class="cook-progress" aria-hidden="true"><span style="width: 33%"></span></div>
-  <p class="cook-step-label">Step 2 of 6</p>
-  <p class="cook-step">Season the chicken with salt, thyme and lemon, then set it on the potatoes.</p>
-  <div class="cook-nav">
-    <span class="quiet-btn">Previous</span>
-    <span class="cook-btn">Next</span>
+  <div class="m-progress m-progress-accent"><span style="width:33.3%"></span></div>
+  <p class="m-small m-cook-count">Step 2 of 6</p>
+  <p class="m-cook-step">Rub the chicken with olive oil, garlic and thyme. Set it skin side up on the potatoes.</p>
+  <div class="m-cook-nav">
+    <span class="m-button m-button-quiet"><Icon name="chevron-left" size="1.2em" /> Previous</span>
+    <span class="m-button">Next <Icon name="chevron-right" size="1.2em" /></span>
   </div>
 </div>

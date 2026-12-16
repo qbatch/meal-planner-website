@@ -20,24 +20,24 @@ const sections = [
 ---
 
 <Base title="Terms of use · MealPlanner" description={description} noindex={draft}>
-  <div class="wrap page">
+  <div class="wrap">
     <header class="page-head">
       <h1>Terms of use</h1>
       <p class="lede">The short terms for using MealPlanner.</p>
-      {company && <p class="lede" style="margin-top: 0.75rem">Published by {company}.</p>}
-      {effective && <p class="offline-note">Effective {effective}.</p>}
+      {company && <p class="soft page-note">Published by {company}.</p>}
+      {effective && <p class="soft page-note">Effective {effective}.</p>}
     </header>
     <DraftNotice gaps={termsDraftGaps()} />
 
     <div class="docs">
-      <nav class="docs-toc" aria-label="On this page">
-        <ul>
+      <nav class="toc" aria-label="On this page">
+        <ul role="list">
           {sections.map((section) => (
             <li><a href={`#${section.id}`}>{section.title}</a></li>
           ))}
         </ul>
       </nav>
-      <div class="docs-main">
+      <div class="prose">
         <section id="using">
           <h2>Using the app</h2>
           <p>

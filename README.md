@@ -20,7 +20,7 @@ Edit `src/config/site.ts`. Leave a value as `""` until it is decided.
 | Field | While empty |
 |---|---|
 | `url` | No canonical URLs and no sitemap. `robots.txt` does not mention one. |
-| `appStoreId` | Buttons say “See how it works”. The status line says “Coming soon to the App Store”. |
+| `appStoreId` | The header and buttons say “Coming soon to the App Store”. The main button is “See how it works”. |
 | `supportEmail` | Support, privacy, and terms say “Contact details will be available at launch.” |
 | `legalCompanyName`, `legalEffectiveDate` | Privacy and terms show a draft notice and are `noindex`. |
 | `supportDataRetention` | The privacy page stays a draft and `noindex`. When set, the text is shown as written. |
@@ -29,7 +29,13 @@ When `appStoreId` is digits only, calls to action go to `https://apps.apple.com/
 
 Apple’s official badge is not drawn here. When the ID is set, put the badge file at `public/app-store-badge.svg`. The slot is marked in `src/components/StoreCta.astro`.
 
-`npm run og` redraws `public/og.png` and `public/apple-touch-icon.png`. It needs the OFL font files `scripts/fonts/Fraunces.ttf` and `scripts/fonts/SourceSans3.ttf` (not committed).
+`npm run og` redraws `public/og.png` and `public/apple-touch-icon.png` from `public/favicon.svg` and the site's illustrations.
+
+## Design
+
+- `src/styles/tokens.css` has the app's colours, light and dark, and the spacing and radius values. The other files in `src/styles/` cover the shared parts, the app screens, Home and the reading pages.
+- `src/illustrations/dishes.ts` draws every dish. Each is served as `/dishes/<id>.svg`; show one with `<Dish id="pasta" />`.
+- `src/data/week.ts` has the sample dinners. Every grocery amount on the site is calculated from it, and the build fails if the totals change unexpectedly.
 
 ## Replace the mock screens
 
@@ -40,6 +46,8 @@ The product pictures are HTML, not screenshots. Swap them for real images inside
 - `src/components/screens/CookScreen.astro`
 - `src/components/screens/IpadPlan.astro`
 
-`src/components/Device.astro` is the frame. The hero demo is separate: `src/components/WeekDemo.astro`, with the dinners and grocery math in `src/data/week.ts`.
+`src/components/Device.astro` is the frame. Sizes inside it are in `em`, so changing its font size scales the whole screen. The hero demo is separate: `src/components/WeekDemo.astro` and `src/scripts/demo.ts`.
 
-Icons are from [Lucide](https://lucide.dev) (ISC), inlined at build time. Fraunces and Source Sans 3 are self-hosted (OFL).
+Recipe photos from the app are not used, because the rights to them are not confirmed.
+
+Icons are from [Lucide](https://lucide.dev) (ISC), inlined at build time. Young Serif and Figtree are self-hosted (OFL).

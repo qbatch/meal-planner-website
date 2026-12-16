@@ -1,0 +1,40 @@
+---
+import { dinners } from "../../data/week";
+import Dish from "../Dish.astro";
+import Icon from "../Icon.astro";
+
+interface Props {
+  day: string;
+  date: string;
+  dish: string;
+  today?: boolean;
+  locked?: boolean;
+}
+
+const { day, date, dish, today = false, locked = false } = Astro.props;
+const dinner = dinners[dish];
+---
+
+<div class="m-day">
+  <p class="m-day-label">
+    <b>{day}</b>
+    <span>{date}</span>
+    {today && <span class="m-today">Today</span>}
+  </p>
+  <div class="m-card">
+    <div class="m-photo"><Dish id={dish} /></div>
+    <div class="m-facts">
+      <p class="m-name">{dinner?.name}</p>
+      <p class="m-meta">
+        <Icon name="clock" size="1.05em" /><span>{dinner?.minutes} min</span>
+        <Icon name="users" size="1.05em" /><span>4 servings</span>
+      </p>
+    </div>
+    {today && <p class="m-button"><Icon name="cooking-pot" size="1.15em" /> Start cooking</p>}
+    <div class="m-actions">
+      <span class="m-swap"><Icon name="arrow-left-right" size="1.05em" /> Swap</span>
+      <span class:list={["m-lock", locked && "is-locked"]}><Icon name={locked ? "lock" : "lock-open"} size="1.15em" /></span>
+      <Icon name="circle-ellipsis" size="1.35em" />
+    </div>
+  </div>
+</div>

@@ -1,5 +1,6 @@
 ---
 import { supportEmail } from "../config/site";
+import Icon from "../components/Icon.astro";
 import Base from "../layouts/Base.astro";
 
 const email = supportEmail();
@@ -52,44 +53,54 @@ const fixes = [
 ---
 
 <Base title="Support · MealPlanner" description={description}>
-  <div class="wrap page">
+  <div class="wrap">
     <header class="page-head">
-      <h1>Support</h1>
-      <p class="lede">Help with planning, photos, the grocery list, and resetting MealPlanner.</p>
+      <h1>How can we help?</h1>
+      <p class="lede">Get in touch, or try the fixes for the most common problems.</p>
     </header>
 
-    <div class="contact">
-      <h2>Contact</h2>
-      {
-        email ? (
-          <p style="margin-top: 0.75rem">
-            <a href={`mailto:${email}`}>{email}</a>
-          </p>
-        ) : (
-          <p style="margin-top: 0.75rem">Contact details will be available at launch.</p>
-        )
-      }
-      <p>If you write, include your device, iOS version and app version.</p>
-      <p>Common fixes are below. The <a href="/faq">FAQ</a> has the longer answers.</p>
-    </div>
-
-    <div class="docs" style="margin-top: 1.5rem">
-      <nav class="docs-toc" aria-label="Common problems">
+    <section class="contact" id="contact">
+      <div class="contact-main">
+        <h2>Contact us</h2>
+        {
+          email ? (
+            <a class="button" href={`mailto:${email}`}>
+              <Icon name="mail" size={20} /> {email}
+            </a>
+          ) : (
+            <p>Contact details will be available at launch.</p>
+          )
+        }
+      </div>
+      <div class="contact-include">
+        <p>When you write, please include:</p>
         <ul>
-          {fixes.map((fix) => (
-            <li><a href={`#${fix.id}`}>{fix.title}</a></li>
-          ))}
+          <li>your device, such as iPad Air</li>
+          <li>your iOS or iPadOS version</li>
+          <li>your app version, shown in Settings, under About</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="docs">
+      <nav class="toc" aria-label="Common problems">
+        <ul role="list">
+          {fixes.map((fix) => <li><a href={`#${fix.id}`}>{fix.title}</a></li>)}
         </ul>
       </nav>
-      <div>
+      <div class="prose">
         {
           fixes.map((fix) => (
-            <section class="fix" id={fix.id}>
+            <section id={fix.id}>
               <h2>{fix.title}</h2>
               {fix.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
             </section>
           ))
         }
+        <section>
+          <h2>Something else?</h2>
+          <p>The <a href="/faq">FAQ</a> covers planning, groceries, cooking and your data.</p>
+        </section>
       </div>
     </div>
   </div>

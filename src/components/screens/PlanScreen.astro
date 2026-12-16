@@ -1,49 +1,20 @@
 ---
-import Dish from "../Dish.astro";
 import Icon from "../Icon.astro";
+import DinnerCard from "./DinnerCard.astro";
+import TabBar from "./TabBar.astro";
 ---
 
-<div class="app">
-  <div class="app-bar">
-    <Icon name="arrow-left" size={18} />
-    <p class="app-title">This week</p>
-    <Icon name="arrow-right" size={18} />
-  </div>
-  <div class="app-body">
-    <div class="day-label">
-      <span>Monday</span>
-      <span class="day-date">16 Dec</span>
-      <span class="today-pill">Today</span>
+<div class="m-app">
+  <div class="m-header">
+    <div>
+      <p class="m-title">This week</p>
+      <p class="m-caption">14 – 20 Dec</p>
     </div>
-    <article class="meal">
-      <div class="meal-photo"><Dish id="chicken" /></div>
-      <div class="meal-copy">
-        <p class="meal-name">Lemon herb chicken with potatoes</p>
-        <p class="meal-meta"><span>45 min</span><span>4 servings</span></p>
-      </div>
-      <span class="cook-btn">Start cooking</span>
-      <div class="meal-actions">
-        <span class="text-action">Swap</span>
-        <span class="icon-btn"><Icon name="lock-open" size={18} /></span>
-        <span class="icon-btn"><Icon name="ellipsis" size={18} /></span>
-      </div>
-    </article>
-    <div class="day-label">
-      <span>Tuesday</span>
-      <span class="day-date">17 Dec</span>
-    </div>
-    <article class="meal meal-next">
-      <div class="meal-photo"><Dish id="tacos" /></div>
-      <div class="meal-copy">
-        <p class="meal-name">Black bean tacos</p>
-        <p class="meal-meta"><span>25 min</span><span>4 servings</span></p>
-      </div>
-    </article>
+    <p class="m-controls"><Icon name="chevron-left" size="1.4em" /><Icon name="chevron-right" size="1.4em" /></p>
   </div>
-  <div class="tabbar">
-    <span class="tab is-current"><Icon name="calendar" size={18} /><span>Plan</span></span>
-    <span class="tab"><Icon name="book-open" size={18} /><span>Recipes</span></span>
-    <span class="tab"><Icon name="shopping-cart" size={18} /><span>Groceries</span></span>
-    <span class="tab"><Icon name="settings" size={18} /><span>Settings</span></span>
+  <div class="m-body">
+    <DinnerCard day="Monday" date="14 Dec" dish="chicken" today />
+    <DinnerCard day="Tuesday" date="15 Dec" dish="tacos" locked />
   </div>
+  <TabBar current="Plan" />
 </div>

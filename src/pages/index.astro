@@ -1,6 +1,7 @@
 ---
 import Device from "../components/Device.astro";
 import Dish from "../components/Dish.astro";
+import Icon from "../components/Icon.astro";
 import StoreCta from "../components/StoreCta.astro";
 import CookScreen from "../components/screens/CookScreen.astro";
 import GroceryScreen from "../components/screens/GroceryScreen.astro";
@@ -9,6 +10,7 @@ import PlanScreen from "../components/screens/PlanScreen.astro";
 import WeekDemo from "../components/WeekDemo.astro";
 import { allergyNotice, faqItem, homeQuestionIds } from "../data/faq";
 import { appStoreUrl, siteConfig, siteOrigin } from "../config/site";
+import { days, dinners, formatAmount, groceryList, menuWithWednesday } from "../data/week";
 import Base from "../layouts/Base.astro";
 
 const description =
@@ -28,167 +30,200 @@ if (store) jsonLd.installUrl = store;
 if (origin) jsonLd.url = origin;
 
 const quickPicks = [
-  "Dairy",
-  "Eggs",
-  "Wheat and gluten",
-  "Peanuts",
-  "Tree nuts",
-  "Soy",
-  "Sesame",
-  "Fish",
-  "Shellfish",
-  "Pork",
-  "Mushrooms",
+  "Dairy", "Eggs", "Wheat & gluten", "Peanuts", "Tree nuts", "Soy", "Sesame", "Fish", "Shellfish", "Pork", "Mushrooms",
 ];
+
+/** Garlic is in four of the dinners: the list adds those lines into one. */
+const menu = menuWithWednesday("pasta");
+const garlic = menu.flatMap((id, index) => {
+  const line = dinners[id]?.lines.find((item) => item.name === "Garlic");
+  return line ? [{ id, day: days[index]?.short, amount: formatAmount(line.quantity, line.unit) }] : [];
+});
+const garlicTotal = groceryList(menu).items.find((item) => item.name === "Garlic")?.amount;
 ---
 
-<Base title="Dinner, sorted · MealPlanner" description={description} demo jsonLd={jsonLd}>
-  <div class="wrap hero">
-    <div class="hero-top">
-      <h1>Dinner,<br />sorted.</h1>
-      <div>
-        <p class="lede">One tap plans the week. The week becomes one grocery list.</p>
-        <div class="cta" style="margin-top: 1.1rem">
-          <StoreCta showStatus />
-        </div>
-        <p class="offline-note">Works offline. No account needed.</p>
-      </div>
+<Base title={`${siteConfig.name}: dinner, sorted`} description={description} demo jsonLd={jsonLd}>
+  <section class="hero wrap">
+    <div>
+      <h1>Dinner, sorted.</h1>
+      <p class="hero-note">Works offline. No account needed.</p>
+    </div>
+    <div class="hero-side">
+      <p class="lede">One tap plans a week of dinners. The week becomes one grocery list.</p>
+      <StoreCta />
     </div>
     <WeekDemo />
-  </div>
+  </section>
 
   <section class="section wrap" id="how-it-works">
     <h2>Plan, shop, cook.</h2>
-    <div class="step" style="margin-top: 2rem">
-      <div class="step-copy">
-        <h3>Plan the empty days</h3>
-        <p class="section-intro">
-          Plan my week fills the empty days from today on. Dinners fit the household’s size, cooking-time limit and exclusions. It favours recipes that share ingredients, and it does not repeat one within the week.
+
+    <div class="panel panel-plan">
+      <div class="panel-copy">
+        <h3>A week that fits, in one tap</h3>
+        <p>
+          Plan my week fills every empty day from today on, keeping to your household’s size, time limit and
+          exclusions. It favours dinners that share ingredients, so there’s less to buy, and no recipe repeats
+          within the week.
         </p>
       </div>
-      <div class="step-visual">
-        <Device><PlanScreen /></Device>
+      <div class="panel-visual"><Device><PlanScreen /></Device></div>
+    </div>
+
+    <div class="panel panel-shop">
+      <div class="panel-visual"><Device><GroceryScreen /></Device></div>
+      <div class="panel-copy">
+        <h3>Four dinners need garlic. Your list says it once.</h3>
+        <div class="sum">
+          <ul role="list">
+            {garlic.map((line) => (
+              <li>
+                <Dish id={line.id} />
+                <span>{line.day}</span>
+                <b>{line.amount}</b>
+              </li>
+            ))}
+          </ul>
+          <p class="sum-total"><span>Garlic</span> <b>{garlicTotal}</b></p>
+        </div>
+        <p>
+          Everything is scaled to your servings and grouped by department. If the plan changes after you’ve shopped,
+          the list only asks for the extra. Add your own items, or share the list as text.
+        </p>
       </div>
     </div>
-  </section>
 
-  <section class="band">
-    <div class="wrap step step-shop">
-      <div class="step-visual">
-        <Device><GroceryScreen /></Device>
-      </div>
-      <div class="step-copy">
-        <h3>One list for the shop</h3>
+    <div class="panel panel-cook theme-dark">
+      <div class="panel-copy">
+        <h3>One step at a time, big enough to read from the stove</h3>
         <p>
-          One list covers this week, next week, or dates you choose, up to 28 days. Items are grouped by department, scaled to the servings, and combined where the units allow. Each one shows which dinners need it.
-        </p>
-        <p>If the plan changes after shopping, only the extra is asked for. You can add your own items, and share the list as text.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band-warm">
-    <div class="wrap step step-cook">
-      <div class="step-copy">
-        <h3>Cook from one step</h3>
-        <p>
-          Cooking mode shows one large step at a time. The screen stays on, and the ingredients are one tap away. Finishing a planned dinner marks it cooked.
+          The screen stays on while you cook, and the ingredients are one tap away. Finish a planned dinner and it’s
+          marked as cooked.
         </p>
       </div>
-      <div class="step-visual">
-        <Device><CookScreen /></Device>
-      </div>
+      <div class="panel-visual"><Device><CookScreen /></Device></div>
     </div>
   </section>
 
   <section class="section wrap">
-    <div class="fit">
-      <p class="fit-num">1–20<span>people</span></p>
+    <h2>Fits your household.</h2>
+    <div class="rules">
       <div>
-        <h2>Fits your household.</h2>
-        <p class="section-intro">
-          Set how many people you cook for. Optionally limit dinners to 30, 45 or 60 minutes. Or leave the time open.
-        </p>
-        <ul class="chips">
-          {quickPicks.map((pick) => <li class="chip">{pick}</li>)}
+        <h3>Who’s eating?</h3>
+        <p class="soft">From 1 to 20 people. Every recipe and the grocery list scale to match.</p>
+        <div class="stepper" aria-hidden="true">
+          <span><Icon name="minus" size={24} /></span>
+          <b>4</b>
+          <span><Icon name="plus" size={24} /></span>
+        </div>
+      </div>
+      <div>
+        <h3>How long can dinner take?</h3>
+        <p class="soft">Set a limit of 30, 45 or 60 minutes, or leave it open.</p>
+        <ul class="times" role="list" aria-hidden="true">
+          <li>Any time</li>
+          <li>30 min</li>
+          <li class="is-on"><Icon name="check" size={18} /> 45 min</li>
+          <li>60 min</li>
         </ul>
-        <p class="notice">
-          Exclude any ingredient you type, or start from a quick pick. {allergyNotice}
-        </p>
       </div>
-    </div>
-  </section>
-
-  <section class="section wrap">
-    <div class="change">
-      <div class="change-plate"><Dish id="stirfry" /></div>
       <div>
-        <h2>Change your mind.</h2>
-        <p class="verbs" aria-label="Swap, lock, move or skip"><span>Swap</span><span>Lock</span><span>Move</span><span>Skip</span></p>
-        <p class="section-intro">
-          Swap a dinner for a suggestion, a quicker option, or any recipe. Move it, lock it, skip it, or remove it, and change its servings. The grocery list keeps up.
-        </p>
-        <p>
-          Regenerate keeps dinners that are locked, skipped or cooked. Undo covers planning, removing a dinner, and marking one cooked.
-        </p>
+        <h3>Anything to avoid?</h3>
+        <p class="soft">Type any ingredient, or start with a quick pick.</p>
+        <ul class="chips" role="list">
+          {quickPicks.map((pick) => <li>{pick}</li>)}
+        </ul>
+      </div>
+    </div>
+    <p class="notice"><Icon name="info" size={22} /> {allergyNotice}</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <h2>Plans change. So can dinner.</h2>
+      <p class="lede">Whatever you do to the week, the grocery list keeps up.</p>
+    </div>
+    <ul class="changes" role="list">
+      <li>
+        <div class="change-plates is-swap"><Dish id="pasta" /><Dish id="mushroom" /></div>
+        <h3>Swap</h3>
+        <p>Take a suggestion, something quicker, or any recipe you like.</p>
+      </li>
+      <li>
+        <div class="change-plates"><Dish id="curry" /><span class="badge"><Icon name="lock" size={24} /></span></div>
+        <h3>Lock</h3>
+        <p>Keep the ones you love. Regenerate works around them.</p>
+      </li>
+      <li>
+        <div class="change-plates is-move"><Dish id="empty" /><Dish id="tacos" /></div>
+        <h3>Move</h3>
+        <p>Shift a dinner to another day. If that day is taken, they trade places.</p>
+      </li>
+      <li>
+        <div class="change-plates is-skip"><Dish id="soup" /><span class="badge"><Icon name="moon" size={24} /></span></div>
+        <h3>Skip</h3>
+        <p>Eating out? Skip the night and its ingredients leave the list.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section wrap private">
+    <h2>Your plans stay on your device.</h2>
+    <div class="private-copy">
+      <p>
+        There’s no account to make, and there are no ads or analytics. Your household, plans, favourites and grocery
+        lists are stored on your iPhone or iPad and aren’t sent to us.
+      </p>
+      <p>
+        Planning, recipes, groceries and cooking all work without a connection. Only recipe photos need one, and only
+        a support request you choose to send reaches us. <a href="/privacy">Read the privacy policy</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-devices">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>At home on iPhone and iPad.</h2>
+        <p class="lede">Quick tabs on iPhone, the whole week side by side on iPad. Light or dark, on iOS 18 and iPadOS 18 or later.</p>
+      </div>
+      <div class="devices">
+        <Device kind="ipad"><IpadPlan /></Device>
+        <Device theme="dark"><GroceryScreen /></Device>
       </div>
     </div>
   </section>
 
-  <section class="section wrap">
-    <h2>On the device, and fine offline.</h2>
-    <div class="two" style="margin-top: 1.4rem">
-      <div class="quiet-panel">
-        <h3>Stays on this device</h3>
-        <p>Your household, exclusions, plans, favourites and grocery lists are stored on the device and are not sent to us. They may be in your own device backup.</p>
-        <p>There are no accounts, ads, analytics or tracking.</p>
-      </div>
-      <div class="quiet-panel">
-        <h3>Works without a connection</h3>
-        <p>Planning, recipes, the grocery list and cooking work offline.</p>
-        <p>Recipe photos need a connection. They load from a photo host, which sees the device’s IP address, the way any web request does. No cookies or identifiers are sent.</p>
-      </div>
+  <section class="section wrap questions">
+    <div>
+      <h2>Good to know.</h2>
+      <p><a class="more" href="/faq">See all questions</a></p>
     </div>
-    <p class="section-intro" style="margin-top: 1rem">
-      A support request is the exception. <a href="/privacy">Read the privacy policy</a>
-    </p>
-  </section>
-
-  <section class="section wrap">
-    <h2>iPhone and iPad.</h2>
-    <p class="section-intro">
-      Tabs on iPhone: Plan, Recipes, Groceries and Settings. On iPad, a sidebar and the week in columns. Light mode and dark mode. English.
-    </p>
-    <p class="section-intro">iOS 18 or iPadOS 18 or later.</p>
-    <div class="devices">
-      <Device><PlanScreen /></Device>
-      <Device kind="ipad"><IpadPlan /></Device>
-    </div>
-  </section>
-
-  <section class="section wrap">
-    <h2>Questions.</h2>
-    <div class="q-list">
+    <div class="accordion">
       {
         homeQuestionIds.map((id) => {
           const item = faqItem(id);
           return (
-            <a href={`/faq#${item.id}`}>
-              <h3>{item.question}</h3>
-              <p>{item.summary}</p>
-            </a>
+            <details>
+              <summary>{item.question}</summary>
+              <div class="answer">{item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
+            </details>
           );
         })
       }
     </div>
-    <a class="more" href="/faq">Read the FAQ</a>
   </section>
 
   <section class="section wrap">
-    <div class="close">
-      <h2>This week can be one decision.</h2>
-      <p>Plan the empty days. Shop from one list. Cook one step at a time.</p>
-      <StoreCta showStatus />
+    <div class="closing">
+      <div class="closing-copy">
+        <h2>What’s for dinner?</h2>
+        <p>Know the answer all week.</p>
+        <StoreCta fallback={{ href: "#demo", label: "Plan a sample week" }} />
+      </div>
+      <div class="closing-plates" aria-hidden="true">
+        {["curry", "chicken", "shrimp", "pasta", "tacos"].map((id) => <Dish id={id} />)}
+      </div>
     </div>
   </section>
 </Base>

@@ -1,61 +1,52 @@
 ---
+import { siteConfig } from "../config/site";
 import StoreCta from "./StoreCta.astro";
 import Wordmark from "./Wordmark.astro";
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
-
 const links = [
   { href: "/#how-it-works", label: "How it works" },
   { href: "/faq", label: "FAQ" },
   { href: "/support", label: "Support" },
 ];
-
-function current(href: string): "page" | undefined {
-  return href === path ? "page" : undefined;
-}
+const current = (href: string) => (href === path ? "page" : undefined);
 ---
 
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="header-bar">
-    <a class="brand" href="/" aria-label="MealPlanner, home">
-      <Wordmark />
-    </a>
-    <nav class="nav-desktop" aria-label="Primary">
-      <ul>
-        {
-          links.map((link) => (
-            <li>
-              <a href={link.href} aria-current={current(link.href)}>
-                {link.label}
-              </a>
-            </li>
-          ))
-        }
+  <div class="wrap header-bar">
+    <a class="brand" href="/" aria-label={`${siteConfig.name}, home`}><Wordmark /></a>
+    <nav class="nav-desktop" aria-label="Main">
+      <ul role="list">
+        {links.map((link) => <li><a href={link.href} aria-current={current(link.href)}>{link.label}</a></li>)}
       </ul>
-      <StoreCta />
+      <StoreCta compact />
     </nav>
-    <details class="nav-mobile">
-      <summary>
-        <span class="menu-closed">Menu</span>
-        <span class="menu-open">Close</span>
-      </summary>
+    <details class="nav-mobile" data-menu>
+      <summary>Menu</summary>
       <div class="menu-panel">
-        <nav aria-label="Primary">
-          <ul>
-            {
-              links.map((link) => (
-                <li>
-                  <a href={link.href} aria-current={current(link.href)}>
-                    {link.label}
-                  </a>
-                </li>
-              ))
-            }
+        <nav aria-label="Main">
+          <ul role="list">
+            {links.map((link) => <li><a href={link.href} aria-current={current(link.href)}>{link.label}</a></li>)}
           </ul>
         </nav>
-        <StoreCta />
+        <StoreCta compact />
       </div>
     </details>
   </div>
 </header>
+
+<script>
+  // Close the menu after choosing a link on the same page, on Escape, or on a tap outside.
+  const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
+  document.addEventListener("click", (event) => {
+    if (!menu?.open || !(event.target instanceof Node)) return;
+    const inside = menu.contains(event.target);
+    if (!inside || (event.target instanceof Element && event.target.closest("a"))) menu.open = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menu?.open) return;
+    menu.open = false;
+    menu.querySelector("summary")?.focus();
+  });
+</script>

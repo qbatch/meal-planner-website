@@ -1,0 +1,25 @@
+---
+import Icon from "../Icon.astro";
+
+interface Props {
+  current: "Plan" | "Recipes" | "Groceries" | "Settings";
+}
+
+const tabs = [
+  { label: "Plan", icon: "calendar" },
+  { label: "Recipes", icon: "book-open" },
+  { label: "Groceries", icon: "shopping-cart" },
+  { label: "Settings", icon: "settings" },
+] as const;
+---
+
+<div class="tabbar">
+  {
+    tabs.map((tab) => (
+      <span class:list={["tab", tab.label === Astro.props.current && "is-current"]}>
+        <Icon name={tab.icon} size="1.5em" />
+        <span>{tab.label}</span>
+      </span>
+    ))
+  }
+</div>

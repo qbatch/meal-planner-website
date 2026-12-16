@@ -1,4 +1,6 @@
 ---
+import Icon from "./Icon.astro";
+
 interface Props {
   gaps: string[];
 }
@@ -10,6 +12,7 @@ const list = new Intl.ListFormat("en", { style: "long", type: "conjunction" }).f
 {
   gaps.length > 0 && (
     <aside class="draft" role="note">
+      <Icon name="info" size={22} />
       <p>
         <strong>Draft.</strong> This page is not ready to publish. It still needs {list}. A qualified person should review it before it is used.
       </p>

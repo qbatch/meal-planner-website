@@ -1,162 +1,20 @@
 ---
 interface Props {
+  /** A dish from src/illustrations/dishes.ts. */
   id: string;
+  class?: string;
+  eager?: boolean;
 }
 
-const { id } = Astro.props;
+const { id, class: className, eager = false } = Astro.props;
 ---
 
-<svg class="dish" viewBox="0 0 200 200" aria-hidden="true">
-  <ellipse class="dish-shadow" cx="100" cy="176" rx="72" ry="8"></ellipse>
-  <circle class="dish-rim" cx="100" cy="96" r="84"></circle>
-  <circle class="dish-well" cx="100" cy="96" r="68"></circle>
-  <circle class="dish-line" cx="100" cy="96" r="74"></circle>
-  <ellipse class="dish-shine" cx="68" cy="52" rx="24" ry="8" transform="rotate(-28 68 52)"></ellipse>
-
-  {id === "chicken" && (
-    <g>
-      <ellipse cx="64" cy="122" rx="22" ry="15" fill="#E4C48E" transform="rotate(-16 64 122)"></ellipse>
-      <ellipse cx="84" cy="132" rx="16" ry="11" fill="#F0D7AE" transform="rotate(14 84 132)"></ellipse>
-      <ellipse cx="66" cy="116" rx="8" ry="3" fill="#fff" opacity="0.4" transform="rotate(-16 66 116)"></ellipse>
-      <ellipse cx="112" cy="92" rx="38" ry="24" fill="#E0A15C" transform="rotate(-22 112 92)"></ellipse>
-      <ellipse cx="118" cy="98" rx="24" ry="12" fill="#C47E3A" opacity="0.45" transform="rotate(-22 118 98)"></ellipse>
-      <ellipse cx="96" cy="78" rx="11" ry="4.5" fill="#3F6E49" transform="rotate(-36 96 78)"></ellipse>
-      <ellipse cx="122" cy="70" rx="8" ry="3.5" fill="#5C8A5C" transform="rotate(18 122 70)"></ellipse>
-      <g transform="translate(136 62)">
-        <path d="M8 4a16 16 0 0 1 16 18H8Z" fill="#F0D56B"></path>
-        <path d="M8 4v18M8 14h10M8 8h12" stroke="#D7B84A" stroke-width="1.2" fill="none" stroke-linecap="round"></path>
-      </g>
-    </g>
-  )}
-
-  {id === "tacos" && (
-    <g>
-      <path d="M48 118c14-34 36-36 46-2" fill="none" stroke="#E7D3B0" stroke-width="16" stroke-linecap="round"></path>
-      <path d="M78 108c12-32 34-32 42 0" fill="none" stroke="#F3E2C4" stroke-width="16" stroke-linecap="round"></path>
-      <path d="M112 114c12-30 32-30 40 2" fill="none" stroke="#EAD6B4" stroke-width="16" stroke-linecap="round"></path>
-      <path d="M58 112c8-16 22-16 28 0" fill="none" stroke="#3C312B" stroke-width="7" stroke-linecap="round"></path>
-      <path d="M88 102c8-16 24-16 30 0" fill="none" stroke="#3C312B" stroke-width="7" stroke-linecap="round"></path>
-      <path d="M122 110c7-14 20-14 26 0" fill="none" stroke="#3C312B" stroke-width="6" stroke-linecap="round"></path>
-      <path d="M96 96c6-8 16-6 18 2" fill="none" stroke="#E2A23A" stroke-width="4" stroke-linecap="round"></path>
-      <path d="M64 104c4-6 12-4 12 2" fill="none" stroke="#6E9A62" stroke-width="3.5" stroke-linecap="round"></path>
-      <circle cx="150" cy="78" r="9" fill="#C6D96A"></circle>
-      <path d="M150 70v16M142 78h16" stroke="#7A9448" stroke-width="1.1" stroke-linecap="round"></path>
-    </g>
-  )}
-
-  {id === "pasta" && (
-    <g>
-      <circle cx="100" cy="100" r="42" fill="#F6F1E8"></circle>
-      <circle cx="100" cy="100" r="42" fill="none" stroke="#E6D5C4" stroke-width="3"></circle>
-      <path d="M74 96c10-18 18-18 26 0s16 18 28 0" fill="none" stroke="#F0D39A" stroke-width="4.5" stroke-linecap="round"></path>
-      <path d="M72 108c12-16 20-16 28 0s16 16 28 0" fill="none" stroke="#E2C07A" stroke-width="4" stroke-linecap="round"></path>
-      <path d="M80 88c8-10 16-8 20 2" fill="none" stroke="#E8C98A" stroke-width="3.5" stroke-linecap="round"></path>
-      <circle cx="86" cy="102" r="8" fill="#C4543A"></circle>
-      <circle cx="114" cy="96" r="7" fill="#B44832"></circle>
-      <ellipse cx="90" cy="98" rx="3" ry="1.6" fill="#fff" opacity="0.35"></ellipse>
-      <ellipse cx="108" cy="80" rx="9" ry="4.5" fill="#3C6E47" transform="rotate(-28 108 80)"></ellipse>
-      <ellipse cx="122" cy="88" rx="7" ry="3.5" fill="#5C8A5C" transform="rotate(24 122 88)"></ellipse>
-    </g>
-  )}
-
-  {id === "stirfry" && (
-    <g>
-      <ellipse cx="100" cy="112" rx="50" ry="34" fill="#F4EFE6"></ellipse>
-      <ellipse cx="100" cy="106" rx="42" ry="26" fill="#F7F3EA"></ellipse>
-      <circle cx="84" cy="108" r="2" fill="#E4D5C0"></circle>
-      <circle cx="96" cy="116" r="1.7" fill="#E4D5C0"></circle>
-      <circle cx="112" cy="112" r="1.8" fill="#E4D5C0"></circle>
-      <circle cx="120" cy="100" r="1.6" fill="#E4D5C0"></circle>
-      <rect x="98" y="84" width="26" height="7" rx="3.5" fill="#8C4A3A" transform="rotate(-18 111 87)"></rect>
-      <rect x="108" y="98" width="22" height="6" rx="3" fill="#A85B48" transform="rotate(14 119 101)"></rect>
-      <rect x="88" y="96" width="18" height="6" rx="3" fill="#7A4034" transform="rotate(-34 97 99)"></rect>
-      <circle cx="76" cy="92" r="9" fill="#5E8F62"></circle>
-      <rect x="74" y="98" width="4" height="9" rx="2" fill="#6E9A6A"></rect>
-      <circle cx="128" cy="90" r="7" fill="#6E9A6A"></circle>
-      <rect x="126" y="95" width="3.5" height="8" rx="1.5" fill="#5E8F62"></rect>
-    </g>
-  )}
-
-  {id === "salmon" && (
-    <g>
-      <rect x="54" y="120" width="34" height="7" rx="3.5" fill="#5E8F62" transform="rotate(-10 71 123)"></rect>
-      <rect x="60" y="130" width="30" height="6" rx="3" fill="#6E9A6A" transform="rotate(8 75 133)"></rect>
-      <rect x="86" y="126" width="28" height="6" rx="3" fill="#4F7D55" transform="rotate(-4 100 129)"></rect>
-      <ellipse cx="112" cy="92" rx="42" ry="22" fill="#E39A86" transform="rotate(-14 112 92)"></ellipse>
-      <ellipse cx="116" cy="94" rx="26" ry="10" fill="#F0B8A6" transform="rotate(-14 116 94)"></ellipse>
-      <path d="M84 92c18 5 32 5 48-2" fill="none" stroke="#F8E6DE" stroke-width="1.6" stroke-linecap="round"></path>
-      <path d="M88 100c16 4 28 3 40-3" fill="none" stroke="#F8E6DE" stroke-width="1.4" stroke-linecap="round"></path>
-      <g transform="translate(140 64)">
-        <path d="M6 2a14 14 0 0 1 14 16H6Z" fill="#F0D56B"></path>
-        <path d="M6 2v16M6 12h9" stroke="#D7B84A" stroke-width="1.1" fill="none" stroke-linecap="round"></path>
-      </g>
-    </g>
-  )}
-
-  {id === "curry" && (
-    <g>
-      <ellipse cx="62" cy="118" rx="28" ry="16" fill="#F6F1E6"></ellipse>
-      <ellipse cx="62" cy="116" rx="18" ry="8" fill="#FBF7F1"></ellipse>
-      <circle cx="116" cy="98" r="38" fill="#E7D3BC"></circle>
-      <circle cx="116" cy="98" r="30" fill="#D4833C"></circle>
-      <circle cx="106" cy="90" r="6" fill="#C4543A"></circle>
-      <circle cx="124" cy="104" r="5" fill="#C46A32"></circle>
-      <ellipse cx="118" cy="84" rx="8" ry="4" fill="#3C6E47" transform="rotate(-24 118 84)"></ellipse>
-      <ellipse cx="132" cy="92" rx="6" ry="3" fill="#5C8A5C" transform="rotate(16 132 92)"></ellipse>
-      <ellipse cx="108" cy="82" rx="3" ry="1.5" fill="#fff" opacity="0.28"></ellipse>
-    </g>
-  )}
-
-  {id === "soup" && (
-    <g>
-      <circle cx="100" cy="102" r="44" fill="#E7D3BC"></circle>
-      <circle cx="100" cy="102" r="34" fill="#E4C48A"></circle>
-      <ellipse cx="86" cy="98" rx="12" ry="8" fill="#E0A15C"></ellipse>
-      <circle cx="114" cy="108" r="6" fill="#E07A3A"></circle>
-      <circle cx="104" cy="116" r="4.5" fill="#D86A30"></circle>
-      <circle cx="96" cy="112" r="1.6" fill="#F6F0E4"></circle>
-      <circle cx="110" cy="94" r="1.5" fill="#F6F0E4"></circle>
-      <circle cx="90" cy="110" r="1.4" fill="#F6F0E4"></circle>
-      <ellipse cx="78" cy="84" rx="8" ry="3.5" fill="#3C6E47" transform="rotate(-30 78 84)"></ellipse>
-    </g>
-  )}
-
-  {id === "mushroom" && (
-    <g>
-      <circle cx="100" cy="104" r="42" fill="#F6F1E8"></circle>
-      <circle cx="100" cy="104" r="42" fill="none" stroke="#E6D5C4" stroke-width="3"></circle>
-      <path d="M76 108c10-14 18-14 26 0s16 14 26 0" fill="none" stroke="#E2C07A" stroke-width="4" stroke-linecap="round"></path>
-      <path d="M78 96c8-12 16-10 22 2" fill="none" stroke="#F0D39A" stroke-width="3.5" stroke-linecap="round"></path>
-      <g transform="translate(86 78)">
-        <ellipse cx="12" cy="14" rx="14" ry="8" fill="#C4B4A4"></ellipse>
-        <rect x="10" y="14" width="4" height="10" rx="2" fill="#E7D7C8"></rect>
-        <path d="M4 14c3 3 13 3 16 0" fill="none" stroke="#A89080" stroke-width="1"></path>
-      </g>
-      <g transform="translate(112 86)">
-        <ellipse cx="10" cy="12" rx="11" ry="7" fill="#B7A394"></ellipse>
-        <rect x="8" y="12" width="3.5" height="8" rx="1.5" fill="#E7D7C8"></rect>
-      </g>
-      <ellipse cx="78" cy="100" rx="10" ry="5" fill="#3C6E47" transform="rotate(-20 78 100)"></ellipse>
-      <ellipse cx="70" cy="112" rx="8" ry="4" fill="#2F5A3C" transform="rotate(16 70 112)"></ellipse>
-      <ellipse cx="128" cy="118" rx="9" ry="4" fill="#4F7D55" transform="rotate(-12 128 118)"></ellipse>
-    </g>
-  )}
-
-  {id === "shrimp" && (
-    <g>
-      <ellipse cx="78" cy="124" rx="30" ry="16" fill="#F6F1E6"></ellipse>
-      <ellipse cx="78" cy="122" rx="18" ry="7" fill="#FBF7F1"></ellipse>
-      <path d="M96 118c8-26 34-30 40-6" fill="none" stroke="#F0A08A" stroke-width="9" stroke-linecap="round"></path>
-      <path d="M108 112c6-20 26-22 32-4" fill="none" stroke="#E88978" stroke-width="7" stroke-linecap="round"></path>
-      <path d="M118 100c5-16 22-16 26-2" fill="none" stroke="#F4B09C" stroke-width="6" stroke-linecap="round"></path>
-      <circle cx="132" cy="86" r="2" fill="#3C312B"></circle>
-      <circle cx="146" cy="96" r="1.7" fill="#3C312B"></circle>
-      <g transform="translate(132 64)">
-        <path d="M4 2a12 12 0 0 1 12 14H4Z" fill="#F0D56B"></path>
-        <path d="M4 2v14" stroke="#D7B84A" stroke-width="1" stroke-linecap="round"></path>
-      </g>
-      <ellipse cx="58" cy="96" rx="9" ry="4" fill="#3C6E47" transform="rotate(-40 58 96)"></ellipse>
-      <ellipse cx="66" cy="86" rx="7" ry="3" fill="#5C8A5C" transform="rotate(10 66 86)"></ellipse>
-    </g>
-  )}
-</svg>
+<img
+  class:list={["dish", className]}
+  src={`/dishes/${id}.svg`}
+  alt=""
+  width="400"
+  height="408"
+  loading={eager ? "eager" : "lazy"}
+  decoding="async"
+/>

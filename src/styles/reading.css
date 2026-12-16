@@ -1,0 +1,272 @@
+/* FAQ, Support, the legal pages and 404. */
+
+.accordion details {
+  border-bottom: 1px solid var(--line);
+}
+
+.accordion details:first-of-type {
+  border-top: 1px solid var(--line);
+}
+
+.accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 4.25rem;
+  padding-block: 1rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion summary::after {
+  content: "";
+  flex: none;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-right: 0.25rem;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 0.2s ease-out;
+}
+
+.accordion [open] summary::after {
+  transform: translateY(25%) rotate(225deg);
+}
+
+.accordion summary:hover {
+  color: var(--accent);
+}
+
+.answer {
+  max-width: 62ch;
+  padding-bottom: 1.5rem;
+  color: var(--soft);
+}
+
+.answer p + p {
+  margin-top: 0.75rem;
+}
+
+.page-head {
+  padding-top: clamp(2rem, 6vw, 5rem);
+}
+
+.page-head .lede {
+  margin-top: 1.25rem;
+  max-width: 44ch;
+}
+
+.page-note {
+  margin-top: 0.75rem;
+}
+
+.faq-more {
+  margin-top: 3rem;
+}
+
+.faq-more a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.docs {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 42.5rem);
+  align-items: start;
+  gap: 3rem 6rem;
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+.toc {
+  position: sticky;
+  top: 6.5rem;
+}
+
+.toc a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0.25rem;
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.toc a:hover {
+  color: var(--accent);
+}
+
+.prose section + section,
+.faq-group + .faq-group {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.prose h2,
+.faq-group h2 {
+  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.faq-group h2 {
+  margin-bottom: 1.25rem;
+}
+
+.prose p,
+.prose ul {
+  margin-top: 1rem;
+}
+
+.prose ul {
+  padding-left: 1.25rem;
+}
+
+.prose li + li {
+  margin-top: 0.5rem;
+}
+
+.prose li::marker {
+  color: var(--accent);
+}
+
+.prose a,
+.answer a {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.summary {
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  border-radius: var(--panel);
+  background: var(--sage);
+}
+
+.prose .summary p:first-child {
+  margin-top: 0;
+}
+
+.draft {
+  display: flex;
+  gap: 0.75rem;
+  max-width: 46rem;
+  margin-top: 2rem;
+  padding: 1.125rem 1.25rem;
+  border-radius: var(--card);
+  background: var(--butter);
+  font-size: 1rem;
+}
+
+.draft .icon {
+  align-self: start;
+  margin-top: 0.1rem;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 4rem;
+  align-items: center;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(1.75rem, 5vw, 4rem);
+  border-radius: var(--panel);
+  background: var(--cloth);
+  color: var(--cloth-text);
+}
+
+.contact h2 {
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+.contact-main p {
+  margin-top: 1rem;
+}
+
+.contact-main .button {
+  margin-top: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-include ul {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+}
+
+.lost {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 28rem);
+  align-items: center;
+  gap: 3rem 5rem;
+  padding-top: clamp(2rem, 6vw, 5rem);
+}
+
+/* The cream plate needs a tablecloth to show up on the page. */
+.lost .dish {
+  padding: 12%;
+  border-radius: var(--panel);
+  background: var(--cloth);
+}
+
+.lost .lede {
+  margin-top: 1.25rem;
+}
+
+.lost-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 2rem;
+}
+
+.lost-links a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 60rem) {
+  .docs {
+    grid-template-columns: minmax(0, 42.5rem);
+  }
+
+  .toc {
+    position: static;
+  }
+
+  .toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .toc a {
+    padding-inline: 1rem;
+    border-radius: 999px;
+    background: var(--muted);
+    color: var(--text);
+  }
+}
+
+@media (max-width: 52rem) {
+  .contact,
+  .lost {
+    grid-template-columns: 1fr;
+  }
+
+  .lost .dish {
+    max-width: 16rem;
+    order: -1;
+  }
+}
