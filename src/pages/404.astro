@@ -2,9 +2,10 @@
 import Dish from "../components/Dish.astro";
 import Base from "../layouts/Base.astro";
 import { path } from "../config/paths";
+import { siteConfig } from "../config/site";
 ---
 
-<Base title="Page not found · MealPlanner" description="This page isn’t on the MealPlanner site." noindex>
+<Base title={`Page not found · ${siteConfig.name}`} description={`This page isn’t on the ${siteConfig.name} site.`} noindex>
   <div class="wrap lost">
     <div>
       <h1>Nothing left on this plate.</h1>

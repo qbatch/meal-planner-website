@@ -1,9 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import { path } from "../config/paths";
+import { siteConfig } from "../config/site";
 
 const description =
-  "Help with MealPlanner: dinners that do not match your rules, empty days, recipe photos, the grocery list, and resetting the app.";
+  `Help with ${siteConfig.name}: dinners that do not match your rules, empty days, recipe photos, the grocery list, and resetting the app.`;
 
 const fixes = [
   {
@@ -50,7 +51,7 @@ const fixes = [
 ];
 ---
 
-<Base title="Support · MealPlanner" description={description}>
+<Base title={`Support · ${siteConfig.name}`} description={description}>
   <div class="wrap">
     <header class="page-head">
       <h1>How can we help?</h1>

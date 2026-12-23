@@ -9,7 +9,7 @@ const company = siteConfig.legalCompanyName.trim();
 const effective = siteConfig.legalEffectiveDate.trim();
 const retention = siteConfig.supportDataRetention.trim();
 const description =
-  "How MealPlanner stores plans on your device, what a support request can send, and what this website does not collect.";
+  `How ${siteConfig.name} stores plans on your device, what a support request can send, and what this website does not collect.`;
 
 const sections = [
   { id: "device", title: "On your device" },
@@ -23,7 +23,7 @@ const sections = [
 ];
 ---
 
-<Base title="Privacy policy · MealPlanner" description={description} noindex={draft}>
+<Base title={`Privacy policy · ${siteConfig.name}`} description={description} noindex={draft}>
   <div class="wrap">
     <header class="page-head">
       <h1>Privacy policy</h1>
@@ -59,7 +59,7 @@ const sections = [
 
         <section id="tracking">
           <h2>Accounts, ads and tracking</h2>
-          <p>MealPlanner has no accounts, no ads, no analytics and no tracking.</p>
+          <p>{siteConfig.name} has no accounts, no ads, no analytics and no tracking.</p>
         </section>
 
         <section id="support">
