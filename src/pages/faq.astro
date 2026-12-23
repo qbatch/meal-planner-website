@@ -2,12 +2,13 @@
 import { faqGroups } from "../data/faq";
 import Base from "../layouts/Base.astro";
 import { path } from "../config/paths";
+import { siteConfig } from "../config/site";
 
 const description =
-  "Answers about MealPlanner: accounts, planning dinners, the grocery list, cooking, offline use, and where data is stored.";
+  `Answers about ${siteConfig.name}: accounts, planning dinners, the grocery list, cooking, offline use, and where data is stored.`;
 ---
 
-<Base title="FAQ · MealPlanner" description={description}>
+<Base title={`FAQ · ${siteConfig.name}`} description={description}>
   <div class="wrap">
     <header class="page-head">
       <h1>Questions, answered.</h1>

@@ -4,7 +4,7 @@
  * Do not invent a company, address, price, or retention period here.
  */
 export const siteConfig = {
-  name: "MealPlanner",
+  name: "Fork & Dime",
   /** Digits only, as in https://apps.apple.com/app/id1234567890 */
   appStoreId: "",
   legalCompanyName: "Qbatch LLC",

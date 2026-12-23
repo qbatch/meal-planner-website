@@ -15,7 +15,7 @@ import Base from "../layouts/Base.astro";
 import { path } from "../config/paths";
 
 const description =
-  "MealPlanner plans a week of dinners for your household and turns them into one grocery list. Cook from large steps on iPhone and iPad.";
+  `${siteConfig.name} plans a week of dinners for your household and turns them into one grocery list. Cook from large steps on iPhone and iPad.`;
 const store = appStoreUrl();
 const jsonLd: Record<string, unknown> = {
   "@context": "https://schema.org",

@@ -1,4 +1,5 @@
 ---
+import { siteConfig } from "../../config/site";
 import Icon from "../Icon.astro";
 import DinnerCard from "./DinnerCard.astro";
 
@@ -14,7 +15,7 @@ const days = [
 
 <div class="m-ipad">
   <div class="m-sidebar">
-    <p class="m-title">MealPlanner</p>
+    <p class="m-title">{siteConfig.name}</p>
     <p class="m-side is-current"><Icon name="calendar" size="1.3em" /> Plan</p>
     <p class="m-side"><Icon name="book-open" size="1.3em" /> Recipes</p>
     <p class="m-side"><Icon name="shopping-cart" size="1.3em" /> Groceries</p>

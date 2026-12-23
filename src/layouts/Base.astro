@@ -46,7 +46,7 @@ const storeId = appStoreUrl() ? siteConfig.appStoreId.trim() : "";
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="MealPlanner. Dinner, sorted." />
+    <meta property="og:image:alt" content={`${siteConfig.name}. Dinner, sorted.`} />
     <meta property="og:locale" content="en" />
     {canonical && <meta property="og:url" content={canonical} />}
     {storeId && <meta name="apple-itunes-app" content={`app-id=${storeId}`} />}

@@ -1,6 +1,6 @@
-# MealPlanner website
+# Fork & Dime website
 
-Marketing and support site for MealPlanner. It is a static Astro site: no runtime analytics, cookies, or third-party requests.
+Marketing and support site for Fork & Dime. It is a static Astro site: no runtime analytics, cookies, or third-party requests.
 
 ## Run
 
@@ -33,7 +33,7 @@ Apple’s official badge is not drawn here. When the ID is set, put the badge fi
 
 `.github/workflows/deploy.yml` checks and builds every pull request. Each push to `main` is also published to GitHub Pages. To publish again without a change, open **Actions → Check and deploy → Run workflow**.
 
-The site is published at `https://mealplanner.lixul.com`. Two settings in the repository, under **Settings → Pages**, control this:
+The site is published at `https://forkndime.lixul.com`. Two settings in the repository, under **Settings → Pages**, control this:
 
 - **Source** must be **GitHub Actions**.
 - **Custom domain** sets the address. After changing it, run the workflow again. No code changes are needed. Keep **Enforce HTTPS** on.
@@ -43,7 +43,7 @@ The workflow passes the published address to the build as `SITE_URL`. Canonical 
 To build as Pages does:
 
 ```bash
-SITE_URL=https://mealplanner.lixul.com npm run build
+SITE_URL=https://forkndime.lixul.com npm run build
 ```
 
 ## Light and dark

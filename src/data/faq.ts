@@ -1,3 +1,5 @@
+import { siteConfig } from "../config/site";
+
 export interface FaqItem {
   id: string;
   question: string;
@@ -23,7 +25,7 @@ export const faqGroups: FaqGroup[] = [
       {
         id: "account",
         question: "Do I need an account?",
-        summary: "No. MealPlanner has no accounts.",
+        summary: `No. ${siteConfig.name} has no accounts.`,
         paragraphs: [
           "No. There is nothing to sign up for, and nothing to sign in to.",
           "Your household, exclusions, plans, favourites and grocery lists stay on the device.",
@@ -34,7 +36,7 @@ export const faqGroups: FaqGroup[] = [
         question: "Which devices does it run on?",
         summary: "iPhone and iPad, on iOS 18 or iPadOS 18 or later.",
         paragraphs: [
-          "MealPlanner runs on iPhone and iPad, and needs iOS 18 or iPadOS 18 or later.",
+          `${siteConfig.name} runs on iPhone and iPad, and needs iOS 18 or iPadOS 18 or later.`,
           "On iPhone the app uses tabs: Plan, Recipes, Groceries and Settings. On iPad it uses a sidebar, and the week is shown in columns.",
           "It has light and dark mode, and the interface is in English.",
         ],

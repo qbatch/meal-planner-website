@@ -16,13 +16,16 @@ const dish = (id: string, x: number, y: number, size: number) =>
   dishSvg(id).replace("<svg ", `<svg x="${x}" y="${y}" width="${size}" height="${size * 1.02}" `);
 const mark = readFileSync("public/favicon.svg", "utf8");
 
+/** The name goes into SVG text, where & and < have a meaning. */
+const name = siteConfig.name.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
+
 const og = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
   <defs><linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#F6D9C4"/><stop offset="1" stop-color="#F2B48F"/></linearGradient></defs>
   <rect width="1200" height="630" fill="url(#cloth)"/>
   ${dish("curry", 640, -130, 340)}${dish("pasta", 905, 20, 340)}${dish("chicken", 620, 225, 340)}${dish("tacos", 890, 375, 340)}
   ${mark.replace("<svg ", '<svg x="72" y="68" width="56" height="56" ')}
   <g font-family="Young Serif" fill="#1F1A17">
-    <text x="146" y="109" font-size="38">${siteConfig.name}</text>
+    <text x="146" y="109" font-size="38">${name}</text>
     <text x="68" y="330" font-size="124" letter-spacing="-4">Dinner,</text>
     <text x="68" y="452" font-size="124" letter-spacing="-4">sorted.</text>
     <text x="72" y="548" font-size="31" fill="#5C4030">Your week becomes one grocery list.</text>

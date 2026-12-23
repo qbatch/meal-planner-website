@@ -8,7 +8,7 @@ const draft = termsAreDraft();
 const company = siteConfig.legalCompanyName.trim();
 const effective = siteConfig.legalEffectiveDate.trim();
 const description =
-  "Short terms for using MealPlanner, including recipes as general information, allergies, and checking food safety yourself.";
+  `Short terms for using ${siteConfig.name}, including recipes as general information, allergies, and checking food safety yourself.`;
 
 const sections = [
   { id: "using", title: "Using the app" },
@@ -18,11 +18,11 @@ const sections = [
 ];
 ---
 
-<Base title="Terms of use · MealPlanner" description={description} noindex={draft}>
+<Base title={`Terms of use · ${siteConfig.name}`} description={description} noindex={draft}>
   <div class="wrap">
     <header class="page-head">
       <h1>Terms of use</h1>
-      <p class="lede">The short terms for using MealPlanner.</p>
+      <p class="lede">The short terms for using {siteConfig.name}.</p>
       {company && <p class="soft page-note">Published by {company}.</p>}
       {effective && <p class="soft page-note">Effective {effective}.</p>}
     </header>
@@ -40,7 +40,7 @@ const sections = [
         <section id="using">
           <h2>Using the app</h2>
           <p>
-            MealPlanner plans a week of dinners, turns that week into one grocery list, and shows each recipe one step at a time while you cook. It runs on iPhone and iPad.
+            {siteConfig.name} plans a week of dinners, turns that week into one grocery list, and shows each recipe one step at a time while you cook. It runs on iPhone and iPad.
           </p>
         </section>
 
